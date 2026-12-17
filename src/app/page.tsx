@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ClipboardList,
   Layers,
-  BookOpen,
 } from 'lucide-react';
 import { getCategories, getFeaturedProducts, getManufacturers } from '@/lib/catalog';
 import { GUIDES } from '@/data/guides';
@@ -17,6 +16,7 @@ import { FaqAccordion } from '@/components/FaqAccordion';
 import { HeroSlider } from '@/components/HeroSlider';
 import { BrandLogo } from '@/components/BrandLogo';
 import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
+import { GuidesSection } from '@/components/GuidesSection';
 
 export default function HomePage() {
   const categories = getCategories();
@@ -211,57 +211,8 @@ export default function HomePage() {
       {/* Section 8: Verified ReThink BioClean® Google Reviews */}
       <GoogleReviewsSection />
 
-      {/* Section 9: Helpful Guides and Resources */}
-      <section className="py-14 bg-white border-b border-slate-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#E76127]">
-                Knowledge Center
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-                Helpful Guides &amp; Resources
-              </h2>
-              <p className="text-sm text-slate-600 mt-1">
-                Practical buying guides, kitchen planning checklists, and preventive maintenance resources.
-              </p>
-            </div>
-            <Link
-              href="/guides"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#E76127] hover:underline shrink-0"
-            >
-              All Guides <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {GUIDES.map((guide) => (
-              <Link
-                key={guide.slug}
-                href={`/guides/${guide.slug}`}
-                className="group bg-[#F8F9FB] border border-slate-200 rounded-lg p-5 flex flex-col justify-between hover:border-[#E76127] hover:bg-white transition-all"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#E76127] mb-2">
-                    <span>{guide.category}</span>
-                    <span className="text-slate-400 font-normal">{guide.readTime}</span>
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-[#E76127] transition-colors">
-                    {guide.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                    {guide.summary}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-800 group-hover:text-[#E76127] mt-4">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  Read Guide
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Section 9: Helpful Guides and Resources (Mobile Slider / Desktop Grid) */}
+      <GuidesSection guides={GUIDES} />
 
       {/* Section 10: FAQ */}
       <section className="py-14 bg-[#F8F9FB]">
