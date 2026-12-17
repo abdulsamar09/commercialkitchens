@@ -297,15 +297,13 @@ export function Header({ categories, manufacturers }: HeaderProps) {
           <ul className="flex items-center justify-between gap-1 text-[13px] font-medium">
             {PRIMARY_NAV_ITEMS.map((item) => {
               const hasMega =
-                'categorySlug' in item || item.label === 'Shop All' || item.label === 'Brands';
+                'categorySlug' in item || item.label === 'Shop All';
               const megaKey =
                 'categorySlug' in item
                   ? item.categorySlug
                   : item.label === 'Shop All'
                     ? 'shop-all'
-                    : item.label === 'Brands'
-                      ? 'brands'
-                      : null;
+                    : null;
 
               return (
                 <li

@@ -92,7 +92,5 @@ export const PRIMARY_NAV_ITEMS = [
   { label: 'Coffee, Tea & Beverage', href: '/category/coffee-tea-and-beverage', categorySlug: 'coffee-tea-and-beverage' },
   { label: 'Dishwashing & Warewashing', href: '/category/dishwashing-and-warewashing', categorySlug: 'dishwashing-and-warewashing' },
   { label: 'Smallwares', href: '/category/smallwares', categorySlug: 'smallwares' },
-  { label: 'Brands', href: '/brands' },
-  { label: 'Financing', href: '/financing' },
   { label: 'Contact Us', href: '/contact' },
 ] as const;
