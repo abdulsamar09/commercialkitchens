@@ -95,12 +95,12 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         </div>
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
+      <div className="max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-8 pt-0 sm:pt-8 space-y-4 sm:space-y-10">
         {/* Top Product Overview Grid */}
-        <div className="bg-white border border-slate-200 rounded-xl p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="bg-white border-b border-slate-200 sm:border sm:rounded-xl px-4 py-5 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
           {/* Left: Product Image */}
           <div className="lg:col-span-5 space-y-3">
-            <div className="aspect-square max-h-[460px] w-full bg-white border border-slate-200 rounded-lg p-6 flex items-center justify-center overflow-hidden">
+            <div className="aspect-square max-h-[460px] w-full bg-white border border-slate-200 rounded-lg p-3 sm:p-6 flex items-center justify-center overflow-hidden">
               <ProductImage
                 src={product.imageUrl}
                 alt={`${product.manufacturer} ${product.title}`}
@@ -195,8 +195,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         </div>
 
         {/* Product Specifications & Information */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 lg:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8">
+          <div className="lg:col-span-7 bg-white border-y border-slate-200 sm:border sm:rounded-xl px-4 py-5 sm:p-6 lg:p-8">
             <h2 className="text-xl font-extrabold text-slate-900 mb-4">
               Product Specifications
             </h2>
@@ -223,7 +223,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           {/* Inline Request a Quote Form */}
           <div
             id="product-quote-form"
-            className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 lg:p-8"
+            className="lg:col-span-5 bg-white border-y border-slate-200 sm:border sm:rounded-xl px-4 py-5 sm:p-6 lg:p-8"
           >
             <div className="flex items-center gap-2 mb-2">
               <FileText className="w-5 h-5 text-[#E76127]" />
@@ -244,7 +244,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
         {/* Related Products */}
         {related.length > 0 && (
-          <section className="pt-4">
+          <section className="px-4 sm:px-0 pt-4">
             <div className="flex items-center justify-between mb-5">
               <div>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">

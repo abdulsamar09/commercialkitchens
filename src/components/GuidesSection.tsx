@@ -98,24 +98,35 @@ export function GuidesSection({ guides }: GuidesSectionProps) {
             <Link
               key={guide.slug}
               href={`/guides/${guide.slug}`}
-              className="snap-start shrink-0 w-[84%] sm:w-[70%] md:w-auto group bg-[#F8F9FB] border border-slate-200 rounded-lg p-5 flex flex-col justify-between hover:border-[#E76127] hover:bg-white transition-all"
+              className="snap-start shrink-0 w-[84%] sm:w-[70%] md:w-auto group bg-[#F8F9FB] border border-slate-200 rounded-lg overflow-hidden flex flex-col hover:border-[#E76127] hover:bg-white transition-all"
             >
-              <div>
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#E76127] mb-2">
-                  <span>{guide.category}</span>
-                  <span className="text-slate-400 font-normal">{guide.readTime}</span>
-                </div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-[#E76127] transition-colors">
-                  {guide.title}
-                </h3>
-                <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                  {guide.summary}
-                </p>
+              <div className="aspect-[16/10] w-full bg-slate-100 overflow-hidden border-b border-slate-200">
+                <img
+                  src={encodeURI(guide.imageUrl)}
+                  alt={guide.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-800 group-hover:text-[#E76127] mt-4">
-                <BookOpen className="w-3.5 h-3.5" />
-                Read Guide
-              </span>
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#E76127] mb-2">
+                    <span>{guide.category}</span>
+                    <span className="text-slate-400 font-normal">{guide.readTime}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-[#E76127] transition-colors">
+                    {guide.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                    {guide.summary}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-800 group-hover:text-[#E76127] mt-4">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  Read Guide
+                </span>
+              </div>
             </Link>
           ))}
         </div>

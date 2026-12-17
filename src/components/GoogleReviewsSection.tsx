@@ -27,21 +27,22 @@ function GoogleMark() {
   );
 }
 
-function StarRow({ rating }: { rating: number }) {
+function StarRow({ rating, size = 'sm' }: { rating: number; size?: 'sm' | 'lg' }) {
+  const dim = size === 'lg' ? 'w-7 h-7' : 'w-4 h-4';
   return (
     <div className="flex items-center gap-0.5" aria-label={`Rated ${rating} out of 5`}>
       {[1, 2, 3, 4, 5].map((n) => {
         const full = rating >= n;
         const half = !full && rating >= n - 0.5;
         return (
-          <span key={n} className="relative inline-flex w-4 h-4">
-            <Star className="w-4 h-4 text-slate-300 fill-slate-200" />
+          <span key={n} className={`relative inline-flex ${dim}`}>
+            <Star className={`${dim} text-[#D1D5DB] fill-[#D1D5DB]`} />
             {(full || half) && (
               <span
                 className="absolute inset-y-0 left-0 overflow-hidden"
                 style={{ width: full ? '100%' : '50%' }}
               >
-                <Star className="w-4 h-4 text-[#F59E0B] fill-[#F59E0B]" />
+                <Star className={`${dim} text-[#FBBC05] fill-[#FBBC05]`} />
               </span>
             )}
           </span>
@@ -99,30 +100,33 @@ export function GoogleReviewsSection() {
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             What Our Customers Say
           </h2>
+          <p className="text-xs font-medium text-slate-500 mt-1.5">
+            Group Reviews (ReThink BioClean&reg; &mdash; Commercial Kitchens Store Group)
+          </p>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-5 items-stretch">
-          {/* Left Google Rating Summary Card */}
-          <div className="lg:w-[270px] shrink-0 bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-center shadow-2xs">
-            <p className="text-base font-extrabold text-slate-900 leading-snug">
-              {GOOGLE_REVIEWS_PROFILE.businessName}
+          {/* Left Google Rating Summary Block */}
+          <a
+            href={GOOGLE_REVIEWS_PROFILE.placeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lg:w-[250px] shrink-0 py-6 px-4 flex flex-col items-center justify-center text-center gap-2 hover:opacity-90 transition-opacity"
+          >
+            <span className="text-2xl font-extrabold tracking-wide text-black uppercase">
+              EXCELLENT
+            </span>
+            <StarRow rating={GOOGLE_REVIEWS_PROFILE.rating} size="lg" />
+            <p className="text-sm text-slate-900 mt-0.5">
+              Based on <strong className="font-bold">{GOOGLE_REVIEWS_PROFILE.totalReviews} reviews</strong>
             </p>
-            <div className="flex items-center gap-2.5 mt-3">
-              <span className="text-2xl font-extrabold text-slate-900 tabular-nums">
-                {GOOGLE_REVIEWS_PROFILE.rating.toFixed(1)}
-              </span>
-              <StarRow rating={GOOGLE_REVIEWS_PROFILE.rating} />
-            </div>
-            <a
-              href={GOOGLE_REVIEWS_PROFILE.placeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#E76127] hover:underline"
-            >
-              <GoogleMark />
-              <span>{GOOGLE_REVIEWS_PROFILE.totalReviews} Google Reviews</span>
-            </a>
-          </div>
+            <img
+              src={encodeURI('/images/Google icon.svg')}
+              alt="Google"
+              loading="lazy"
+              className="h-9 w-auto object-contain mt-1"
+            />
+          </a>
 
           {/* Right Carousel of Verified Google Reviews */}
           <div className="flex-1 min-w-0 relative">

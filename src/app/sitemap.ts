@@ -8,6 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/shop',
     '/brands',
+    '/restaurants',
+    '/used-equipment',
+    '/dishwasher-rental',
+    '/locations',
     '/request-a-quote',
     '/financing',
     '/warranty',
@@ -19,6 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/cart',
     '/privacy-policy',
     '/terms-and-conditions',
+    '/shipping-policy',
+    '/returns-policy',
+    '/warranty-policy',
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({

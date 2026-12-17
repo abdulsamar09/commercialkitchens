@@ -47,6 +47,14 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
       </div>
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        <div className="rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <img
+            src={encodeURI(guide.imageUrl)}
+            alt={guide.title}
+            className="w-full max-h-[400px] object-cover"
+          />
+        </div>
+
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-7">
           {guide.sections.map((sec) => (
             <section key={sec.heading} className="space-y-2.5">

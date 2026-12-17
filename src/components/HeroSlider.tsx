@@ -11,45 +11,61 @@ export interface HeroSlide {
   href: string;
 }
 
-const SLIDES: HeroSlide[] = [
+const DEFAULT_SLIDES: HeroSlide[] = [
   {
-    desktopSrc: '/images/01Banner.jpg',
-    mobileSrc: '/images/imgi_132_Rethink-Bioclean-mobile-864x1536.webp',
-    alt: 'One Family. Complete Commercial Kitchen Solutions — ReThink BioClean & Commercial Kitchens',
-    href: '/request-a-quote',
+    desktopSrc: encodeURI('/images/banner 1.png'),
+    mobileSrc: encodeURI('/images/banner mobile.png'),
+    alt: 'Commercial Kitchens Store — Professional Ovens for Every Kitchen',
+    href: '/category/cooking-equipment',
   },
   {
-    desktopSrc: '/images/imgi_118_View-Products-1536x430.jpg',
-    mobileSrc: '/images/mobile-commercial-equipment.png',
-    alt: 'Commercial Kitchen Equipment for Restaurants & Hotels — View Products',
-    href: '/shop',
+    desktopSrc: encodeURI('/images/banner 2.png'),
+    mobileSrc: encodeURI('/images/banner2 mobile.png'),
+    alt: 'Commercial Kitchens Store — Premium Food Preparation Solutions: Pizza, Packaging & Curing',
+    href: '/category/preparation-equipment',
   },
   {
-    desktopSrc: '/images/rb-slider2026.png',
-    mobileSrc: '/images/Banner-01.jpg',
-    alt: 'Janitorial Supplies, Restaurant Chemicals, Kitchen Equipment & Dishwasher Solutions',
-    href: '/category/cleaning-products',
+    desktopSrc: encodeURI('/images/banne 3.png'),
+    mobileSrc: encodeURI('/images/mobile banner 3.png'),
+    alt: 'Commercial Kitchens Store — Get the Equipment You Need. Pay Over Time. Up to 5-Year Financing.',
+    href: '/financing',
   },
 ];
 
 export function HeroSlider() {
+  const [slides, setSlides] = useState<HeroSlide[]>(DEFAULT_SLIDES);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused) return;
+    let active = true;
+    fetch('/api/hero-banners')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.banners) && data.banners.length > 0) {
+          setSlides(data.banners);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (paused || slides.length <= 1) return;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+      setActiveIndex((prev) => (prev + 1) % slides.length);
     }, 5500);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [paused, slides.length]);
 
   const goPrev = () => {
-    setActiveIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
   const goNext = () => {
-    setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+    setActiveIndex((prev) => (prev + 1) % slides.length);
   };
 
   return (
@@ -66,7 +82,7 @@ export function HeroSlider() {
         className="flex transition-transform duration-500 ease-out"
         style={{ transform: `translateX(-${activeIndex * 100}%)` }}
       >
-        {SLIDES.map((slide, idx) => (
+        {slides.map((slide, idx) => (
           <Link
             key={slide.desktopSrc}
             href={slide.href}
@@ -112,7 +128,7 @@ export function HeroSlider() {
 
       {/* Bottom Pagination Dots */}
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/35 backdrop-blur-[2px]">
-        {SLIDES.map((slide, idx) => (
+        {slides.map((slide, idx) => (
           <button
             key={slide.desktopSrc}
             type="button"

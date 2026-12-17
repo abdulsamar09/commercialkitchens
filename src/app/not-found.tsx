@@ -9,7 +9,7 @@ export default function NotFound() {
           404 &bull; Page Not Found
         </span>
         <h1 className="text-2xl font-extrabold text-slate-900">
-          We Couldn&apos;t Find That Page
+          That Page Can&apos;t Be Found
         </h1>
         <p className="text-sm text-slate-600">
           The equipment or page you requested may have moved. Browse our catalog or return to the homepage.

@@ -8,7 +8,8 @@ export interface FinancingProviderConfig {
 }
 
 export const SITE_CONFIG = {
-  brandName: 'Commercial Kitchens',
+  brandName: 'Commercial Kitchens Store',
+  domain: 'commercialkitchens.store',
   tagline: 'Commercial Restaurant & Foodservice Equipment Supplier',
   logoPath: '/images/logo-commercial-kitchen.png',
   // Verified client contact details
@@ -29,7 +30,8 @@ export const SITE_CONFIG = {
   commerce: {
     checkoutEnabled: false,
     quoteFirstMode: true,
-    currency: 'USD',
+    currency: 'CAD',
+    locale: 'en-CA',
   },
   warranty: {
     provider: 'CPS',
@@ -77,10 +79,19 @@ export const SITE_CONFIG = {
     // Add client-verified social profile URLs here when supplied
   ] as { label: string; href: string }[],
   legal: {
-    entityName: 'Commercial Kitchens (Legal Entity Name Pending Client Confirmation)',
+    entityName: 'Commercial Kitchens Store (Legal Entity Name Pending Client Confirmation)',
     copyrightYear: 2026,
   },
 };
+
+export function formatCAD(amount: number): string {
+  return new Intl.NumberFormat('en-CA', {
+    style: 'currency',
+    currency: 'CAD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
 
 export const PRIMARY_NAV_ITEMS = [
   { label: 'Home', href: '/' },

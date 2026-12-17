@@ -199,13 +199,13 @@ export function FinancingRequestForm({
         </div>
         <div>
           <label className="block text-xs font-bold text-slate-700 mb-1">
-            Estimated Equipment Budget (Optional)
+            Estimated Equipment Budget (CAD, Optional)
           </label>
           <input
             type="text"
             value={estimatedBudget}
             onChange={(e) => setEstimatedBudget(e.target.value)}
-            placeholder="e.g., $15,000 – $30,000"
+            placeholder="e.g., $15,000 – $30,000 CAD"
             className="w-full h-10 px-3 text-sm border border-slate-300 rounded-md bg-white focus:outline-none focus:border-[#E76127]"
           />
         </div>

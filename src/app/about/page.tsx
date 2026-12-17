@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '@/config/site';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Learn about Commercial Kitchens — commercial restaurant equipment sourcing across 22 authorized manufacturers and 17 equipment departments.',
+    'Learn about Commercial Kitchens Store in Regina, Saskatchewan — commercial restaurant equipment sourcing across 22 authorized manufacturers and 17 equipment departments.',
 };
 
 export default function AboutPage() {
@@ -21,7 +21,7 @@ export default function AboutPage() {
             Company Overview
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold mt-1">
-            About Commercial Kitchens
+            About Commercial Kitchens Store
           </h1>
           <p className="text-base text-slate-300 mt-2 max-w-2xl">
             Commercial restaurant and foodservice equipment sourcing built around verified manufacturer catalogs, project quoting, financing inquiries, and CPS extended protection.
@@ -36,18 +36,18 @@ export default function AboutPage() {
               Who We Serve
             </h2>
             <p className="text-sm text-slate-700 leading-relaxed">
-              Commercial Kitchens supplies restaurants, bakeries, cafes, pizzerias, catering kitchens, and foodservice facilities with commercial-grade equipment across {meta.categories.length} equipment departments and {meta.manufacturers.length} client-authorized manufacturers.
+              Commercial Kitchens Store, headquartered at {SITE_CONFIG.contact.address}, supplies restaurants, bakeries, cafes, pizzerias, catering kitchens, and foodservice facilities with commercial-grade equipment across {meta.categories.length} equipment departments and {meta.manufacturers.length} client-authorized manufacturers.
             </p>
             <div className="p-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600">
                 <Building2 className="w-4 h-4 text-[#E76127]" />
-                <span>Client Company Story &amp; Facility Details (Editable Placeholder)</span>
+                <span>Company Story &amp; Regina Headquarters Details (Awaiting Client Approval)</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                [Client-Editable Section] Insert your verified founding year, showroom/warehouse square footage, service regions, and corporate history here. We intentionally avoid inventing company history, awards, or delivery promises until supplied by the client.
+                [Client-Editable Section] Insert your approved Commercial Kitchens Store company story, founding year, and Regina / Henderson Drive facility details here. We intentionally avoid inventing company history, awards, statistics, or delivery promises until confirmed by the client.
               </p>
-              <p className="text-xs text-slate-600 font-medium">
-                Location: {SITE_CONFIG.contact.address}
+              <p className="text-xs text-slate-700 font-semibold">
+                Headquarters: {SITE_CONFIG.contact.address} &bull; {SITE_CONFIG.contact.phoneDisplay} &bull; {SITE_CONFIG.contact.email}
               </p>
             </div>
           </div>

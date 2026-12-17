@@ -14,6 +14,7 @@ import {
   X,
   FileText,
   ArrowRight,
+  ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
 import { SITE_CONFIG, PRIMARY_NAV_ITEMS } from '@/config/site';
@@ -37,6 +38,15 @@ export function Header({ categories, manufacturers }: HeaderProps) {
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [expandedMobileCat, setExpandedMobileCat] = useState<string | null>(null);
+
+  const activeMobileCategory = expandedMobileCat
+    ? categories.find((c) => c.slug === expandedMobileCat) ?? null
+    : null;
+
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+    setExpandedMobileCat(null);
+  };
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const closeMegaTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -136,16 +146,16 @@ export function Header({ categories, manufacturers }: HeaderProps) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-2 rounded-md text-slate-700 hover:bg-slate-100 cursor-pointer"
+              className="lg:hidden w-10 h-10 rounded-lg bg-[#14181F] hover:bg-[#E76127] active:scale-95 text-white flex items-center justify-center shadow-xs transition-all cursor-pointer"
               aria-label="Open navigation menu"
             >
-              <Menu className="w-6 h-6" />
+              <Menu className="w-5 h-5" />
             </button>
 
-            <Link href="/" className="flex items-center shrink-0" aria-label="Commercial Kitchens Home">
+            <Link href="/" className="flex items-center shrink-0" aria-label="Commercial Kitchens Store Home">
               <img
                 src={SITE_CONFIG.logoPath}
-                alt="Commercial Kitchens"
+                alt="Commercial Kitchens Store"
                 className="h-11 sm:h-12 w-auto object-contain"
               />
             </Link>
@@ -267,18 +277,18 @@ export function Header({ categories, manufacturers }: HeaderProps) {
         </div>
 
         {/* Mobile Search Bar */}
-        <div className="md:hidden px-4 pb-3">
+        <div className="md:hidden bg-[#14181F] px-4 py-2.5">
           <form onSubmit={handleSearchSubmit} className="flex">
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search equipment, models, or brands..."
-              className="w-full h-10 pl-3 pr-3 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-l-md focus:outline-none focus:border-[#E76127]"
+              className="w-full h-10 pl-3.5 pr-3 text-sm text-slate-900 bg-white border-0 rounded-l-md focus:outline-none focus:ring-2 focus:ring-[#E76127]"
             />
             <button
               type="submit"
-              className="h-10 px-4 bg-[#E76127] text-white rounded-r-md inline-flex items-center justify-center cursor-pointer"
+              className="h-10 px-4 bg-[#E76127] hover:bg-[#CF4F19] text-white rounded-r-md inline-flex items-center justify-center cursor-pointer transition-colors"
               aria-label="Search"
             >
               <Search className="w-4 h-4" />
@@ -438,13 +448,13 @@ export function Header({ categories, manufacturers }: HeaderProps) {
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
+          <div className="fixed inset-0 bg-black/50" onClick={closeMobileMenu} />
           <div className="relative w-80 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col z-10 overflow-hidden">
             <div className="flex items-center justify-between px-4 py-3.5 bg-[#14181F] text-white">
               <span className="text-sm font-bold">Equipment Menu</span>
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 className="p-1.5 rounded hover:bg-white/10 cursor-pointer"
                 aria-label="Close navigation menu"
               >
@@ -452,129 +462,178 @@ export function Header({ categories, manufacturers }: HeaderProps) {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
-              <div className="p-3 space-y-1">
-                <Link
-                  href="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-semibold text-slate-900 rounded hover:bg-slate-50"
-                >
-                  Home
-                </Link>
-                <Link
-                  href="/shop"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-semibold text-[#E76127] rounded hover:bg-slate-50"
-                >
-                  Shop All Equipment
-                </Link>
-                <Link
-                  href="/brands"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-semibold text-slate-900 rounded hover:bg-slate-50"
-                >
-                  Authorized Brands (22)
-                </Link>
-              </div>
+            <div className="relative flex-1 overflow-hidden">
+              {/* Panel 1: Main Menu */}
+              <div
+                className={`absolute inset-0 overflow-y-auto divide-y divide-slate-100 transition-transform duration-300 ease-out ${
+                  activeMobileCategory ? '-translate-x-full' : 'translate-x-0'
+                }`}
+              >
+                <div className="p-3 space-y-1">
+                  <Link
+                    href="/"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-semibold text-slate-900 rounded hover:bg-slate-50"
+                  >
+                    Home
+                  </Link>
+                  <Link
+                    href="/shop"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-semibold text-[#E76127] rounded hover:bg-slate-50"
+                  >
+                    Shop All Equipment
+                  </Link>
+                  <Link
+                    href="/brands"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-semibold text-slate-900 rounded hover:bg-slate-50"
+                  >
+                    Authorized Brands (22)
+                  </Link>
+                </div>
 
-              <div className="p-3">
-                <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Equipment Categories
-                </p>
-                <div className="space-y-1">
-                  {categories.map((cat) => {
-                    const isOpen = expandedMobileCat === cat.slug;
-                    return (
-                      <div key={cat.slug}>
-                        <div className="flex items-center justify-between">
-                          <Link
-                            href={`/category/${cat.slug}`}
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="flex-1 px-3 py-2 text-xs font-semibold text-slate-800 hover:text-[#E76127]"
-                          >
-                            {cat.name}
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={() => setExpandedMobileCat(isOpen ? null : cat.slug)}
-                            className="p-2 text-slate-500 hover:text-slate-900 cursor-pointer"
-                            aria-label={`Toggle ${cat.name} subcategories`}
-                          >
-                            <ChevronRight
-                              className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-90' : ''}`}
-                            />
-                          </button>
-                        </div>
-                        {isOpen && (
-                          <div className="pl-5 pr-2 pb-2 space-y-1">
-                            {cat.subcategories.slice(0, 14).map((sub) => (
-                              <Link
-                                key={sub.slug}
-                                href={`/category/${cat.slug}/${sub.slug}`}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="block py-1 text-xs text-slate-600 hover:text-[#E76127]"
-                              >
-                                {sub.name} ({sub.count})
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                <div className="p-3">
+                  <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Equipment Categories
+                  </p>
+                  <div className="space-y-0.5">
+                    {categories.map((cat) => (
+                      <button
+                        key={cat.slug}
+                        type="button"
+                        onClick={() => setExpandedMobileCat(cat.slug)}
+                        className="w-full flex items-center justify-between px-3 py-2.5 text-left text-xs font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#E76127] rounded-md transition-colors cursor-pointer"
+                      >
+                        <span className="truncate pr-2">{cat.name}</span>
+                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-3 space-y-1">
+                  <Link
+                    href="/used-equipment"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
+                  >
+                    Used Equipment
+                  </Link>
+                  <Link
+                    href="/dishwasher-rental"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
+                  >
+                    Dishwasher Rental Program
+                  </Link>
+                  <Link
+                    href="/financing"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
+                  >
+                    Restaurant Equipment Funding
+                  </Link>
+                  <Link
+                    href="/warranty"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
+                  >
+                    Extended Warranty (CPS)
+                  </Link>
+                  <Link
+                    href="/locations"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
+                  >
+                    Locations (Regina HQ)
+                  </Link>
+                  <Link
+                    href="/guides"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
+                  >
+                    Buying Guides
+                  </Link>
+                  <Link
+                    href="/faq"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
+                  >
+                    FAQ
+                  </Link>
+                  <Link
+                    href="/about"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
+                  >
+                    About Us
+                  </Link>
+                  <Link
+                    href="/contact"
+                    onClick={closeMobileMenu}
+                    className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
+                  >
+                    Contact Us
+                  </Link>
                 </div>
               </div>
 
-              <div className="p-3 space-y-1">
-                <Link
-                  href="/financing"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
-                >
-                  Financing
-                </Link>
-                <Link
-                  href="/warranty"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
-                >
-                  Extended Warranty (CPS)
-                </Link>
-                <Link
-                  href="/guides"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
-                >
-                  Buying Guides
-                </Link>
-                <Link
-                  href="/faq"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
-                >
-                  FAQ
-                </Link>
-                <Link
-                  href="/about"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
-                >
-                  About Us
-                </Link>
-                <Link
-                  href="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded"
-                >
-                  Contact Us
-                </Link>
+              {/* Panel 2: Slide-In Category Subcategories */}
+              <div
+                className={`absolute inset-0 overflow-y-auto bg-white transition-transform duration-300 ease-out ${
+                  activeMobileCategory ? 'translate-x-0' : 'translate-x-full'
+                }`}
+              >
+                {activeMobileCategory && (
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => setExpandedMobileCat(null)}
+                      className="sticky top-0 z-10 w-full flex items-center gap-2 px-4 py-3 bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-700 hover:text-[#E76127] transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4 shrink-0" />
+                      <span>Back to Equipment Menu</span>
+                    </button>
+
+                    <div className="p-4 border-b border-slate-100">
+                      <h3 className="text-sm font-extrabold text-slate-900">
+                        {activeMobileCategory.name}
+                      </h3>
+                      <Link
+                        href={`/category/${activeMobileCategory.slug}`}
+                        onClick={closeMobileMenu}
+                        className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#E76127] hover:underline"
+                      >
+                        <span>View All {activeMobileCategory.name} ({activeMobileCategory.count.toLocaleString()})</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+
+                    <div className="p-2 divide-y divide-slate-100">
+                      {activeMobileCategory.subcategories.map((sub) => (
+                        <Link
+                          key={sub.slug}
+                          href={`/category/${activeMobileCategory.slug}/${sub.slug}`}
+                          onClick={closeMobileMenu}
+                          className="flex items-center justify-between px-3 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#E76127] rounded-md transition-colors"
+                        >
+                          <span className="truncate pr-2">{sub.name}</span>
+                          <span className="text-[11px] text-slate-400 tabular-nums shrink-0">
+                            {sub.count}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="p-4 border-t border-slate-200 bg-slate-50">
               <Link
                 href="/request-a-quote"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#E76127] text-white text-sm font-bold rounded-md"
               >
                 <FileText className="w-4 h-4" />

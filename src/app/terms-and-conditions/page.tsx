@@ -3,7 +3,7 @@ import { SITE_CONFIG } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'Terms and Conditions',
-  description: 'Terms and Conditions for Commercial Kitchens commercial equipment inquiries and quotations.',
+  description: 'Terms and Conditions for Commercial Kitchens Store (commercialkitchens.store) commercial equipment inquiries and quotations.',
 };
 
 export default function TermsPage() {
@@ -20,13 +20,15 @@ export default function TermsPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 text-sm text-slate-700 leading-relaxed">
-          <p className="p-3 rounded bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-600">
-            <strong>Notice for Client Review:</strong> Update these Terms and Conditions with your verified freight, return/restocking, payment, and governing law provisions prior to production launch.
+          <p className="p-3 rounded bg-amber-50 border border-dashed border-amber-300 text-xs text-amber-900">
+            <strong>Draft Policy — Awaiting Client Legal Approval:</strong> Update these Terms and Conditions for{' '}
+            <strong>Commercial Kitchens Store</strong> (<code>{SITE_CONFIG.domain}</code>) with your verified Saskatchewan / Canadian governing law, CAD pricing, freight, and payment provisions prior to production launch.
           </p>
           <section className="space-y-2">
-            <h2 className="text-base font-extrabold text-slate-900">1. Quotations &amp; Catalog Information</h2>
+            <h2 className="text-base font-extrabold text-slate-900">1. Quotations, Currency (CAD) &amp; Catalog Information</h2>
             <p>
-              Equipment specifications, dimensions, electrical power requirements, and gas BTU ratings displayed on this website are sourced from manufacturer and catalog records. Formal pricing, lead times, freight charges, and order terms are confirmed exclusively via written quotation.
+              Equipment specifications, dimensions, electrical power requirements, and gas BTU ratings displayed on{' '}
+              <strong>{SITE_CONFIG.domain}</strong> are sourced from manufacturer and catalog records. Formal pricing (quoted in Canadian Dollars — CAD), lead times, freight charges, and order terms are confirmed exclusively via written quotation from Commercial Kitchens Store.
             </p>
           </section>
           <section className="space-y-2">

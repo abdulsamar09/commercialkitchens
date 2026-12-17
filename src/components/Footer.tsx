@@ -5,8 +5,6 @@ import Link from 'next/link';
 import {
   Mail,
   MapPin,
-  ShieldCheck,
-  Landmark,
   CheckCircle2,
   ArrowRight,
   Building2,
@@ -76,11 +74,11 @@ export function Footer({ categories, manufacturers }: FooterProps) {
         <div className="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 border-b border-white/10">
           {/* Col 1: Logo, Contact Info & Dual Action Buttons */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-block bg-white px-3.5 py-2 rounded-md shadow-xs">
+            <Link href="/" className="inline-block">
               <img
                 src={SITE_CONFIG.logoPath}
-                alt="Commercial Kitchens"
-                className="h-10 w-auto object-contain"
+                alt="Commercial Kitchens Store"
+                className="h-11 w-auto object-contain"
               />
             </Link>
 
@@ -162,7 +160,7 @@ export function Footer({ categories, manufacturers }: FooterProps) {
                   href="/shop"
                   className="text-[#6FC030] hover:underline font-semibold inline-flex items-center gap-1"
                 >
-                  Shop All {categories.length} Categories <ArrowRight className="w-3.5 h-3.5" />
+                  Shop ({categories.length} Categories) <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
             </ul>
@@ -180,31 +178,28 @@ export function Footer({ categories, manufacturers }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/financing" className="text-slate-200 hover:text-[#E76127] transition-colors">
+                  Restaurant Equipment Funding
+                </Link>
+              </li>
+              <li>
+                <Link href="/used-equipment" className="text-slate-200 hover:text-[#E76127] transition-colors">
+                  Used Equipment
+                </Link>
+              </li>
+              <li>
+                <Link href="/dishwasher-rental" className="text-slate-200 hover:text-[#E76127] transition-colors">
+                  Dishwasher Rental Program
+                </Link>
+              </li>
+              <li>
                 <Link href="/faq" className="text-slate-200 hover:text-[#E76127] transition-colors">
                   Help Center &amp; FAQ
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/request-a-quote"
-                  className="text-slate-200 hover:text-[#E76127] transition-colors"
-                >
-                  Request a Quote
-                </Link>
-              </li>
-              <li>
-                <Link href="/warranty" className="text-slate-200 hover:text-[#E76127] transition-colors">
-                  Extended Warranty (CPS)
-                </Link>
-              </li>
-              <li>
                 <Link href="/cart" className="text-slate-200 hover:text-[#E76127] transition-colors">
                   Quote Cart
-                </Link>
-              </li>
-              <li>
-                <Link href="/account" className="text-slate-200 hover:text-[#E76127] transition-colors">
-                  My Account
                 </Link>
               </li>
             </ul>
@@ -222,13 +217,18 @@ export function Footer({ categories, manufacturers }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/brands" className="text-slate-200 hover:text-[#E76127] transition-colors">
-                  Authorized Brands
+                <Link href="/locations" className="text-slate-200 hover:text-[#E76127] transition-colors">
+                  Locations
                 </Link>
               </li>
               <li>
-                <Link href="/financing" className="text-slate-200 hover:text-[#E76127] transition-colors">
-                  Equipment Financing
+                <Link href="/restaurants" className="text-slate-200 hover:text-[#E76127] transition-colors">
+                  Restaurants
+                </Link>
+              </li>
+              <li>
+                <Link href="/brands" className="text-slate-200 hover:text-[#E76127] transition-colors">
+                  Authorized Brands
                 </Link>
               </li>
               <li>
@@ -237,19 +237,8 @@ export function Footer({ categories, manufacturers }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/privacy-policy"
-                  className="text-slate-200 hover:text-[#E76127] transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms-and-conditions"
-                  className="text-slate-200 hover:text-[#E76127] transition-colors"
-                >
-                  Terms &amp; Conditions
+                <Link href="/account" className="text-slate-200 hover:text-[#E76127] transition-colors">
+                  My Account
                 </Link>
               </li>
             </ul>
@@ -327,41 +316,21 @@ export function Footer({ categories, manufacturers }: FooterProps) {
           </div>
         </div>
 
-        {/* Band 3: Brand Emblem + About Commercial Kitchens */}
-        <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center border-b border-white/10">
-          <div className="md:col-span-3 flex md:justify-center">
-            <div className="inline-flex flex-col items-center text-center px-5 py-4 rounded-xl bg-[#1B2029] border border-white/10">
-              <div className="bg-white px-2.5 py-1.5 rounded mb-2">
-                <img
-                  src={SITE_CONFIG.logoPath}
-                  alt="Commercial Kitchens"
-                  className="h-7 w-auto object-contain"
-                />
-              </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#6FC030]">
-                {manufacturers.length} Authorized Brands
-              </span>
-              <span className="text-[11px] text-slate-400 mt-0.5">
-                {categories.length} Equipment Departments
-              </span>
-            </div>
-          </div>
-
-          <div className="md:col-span-9 md:border-l md:border-white/10 md:pl-8 space-y-2">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#FF996C]">
-              About Commercial Kitchens
-            </h4>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Commercial Kitchens ({SITE_CONFIG.contact.address}) supplies restaurants, bakeries, cafes, and foodservice operations with commercial cooking, refrigeration, preparation, bakery, beverage, and warewashing equipment across {manufacturers.length} authorized manufacturers — including Unox, Bunn, CMA Dishmachines, Omcan, Trento, Nilfisk, Valoriani, and Broaster. Request tailored quotes with financing options up to 5 years and Up to 5-Year Extended Warranty Powered by CPS on qualifying products.
-            </p>
-          </div>
+        {/* Band 3: About Commercial Kitchens Store (Clean, no duplicate logo) */}
+        <div className="py-6 border-b border-white/10 space-y-1.5">
+          <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#FF996C]">
+            About Commercial Kitchens Store
+          </h4>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">
+            Commercial Kitchens Store supplies restaurants, bakeries, and foodservice operations with commercial equipment from {manufacturers.length} authorized brands — with custom CAD quotes, up to 5-year financing options, and CPS extended warranty on qualifying products.
+          </p>
         </div>
 
-        {/* Band 4: Legal Links, Review Badges & Protection Pill */}
-        <div className="py-6 flex flex-col lg:flex-row items-center justify-between gap-6 text-xs text-slate-400">
-          <div className="space-y-1.5 text-center lg:text-left">
+        {/* Band 4: Copyright, Policy Links & Review Badges */}
+        <div className="py-6 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="space-y-2 text-center lg:text-left">
             <p className="text-slate-300 font-semibold">
-              &copy; {SITE_CONFIG.legal.copyrightYear} {SITE_CONFIG.brandName} &bull; {SITE_CONFIG.contact.address}
+              &copy; {SITE_CONFIG.legal.copyrightYear} {SITE_CONFIG.brandName}. All rights reserved.
             </p>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1">
               <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
@@ -370,17 +339,20 @@ export function Footer({ categories, manufacturers }: FooterProps) {
               <Link href="/privacy-policy" className="hover:text-white transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="/financing" className="hover:text-white transition-colors">
-                Financing
+              <Link href="/shipping-policy" className="hover:text-white transition-colors">
+                Shipping Policy
               </Link>
-              <Link href="/warranty" className="hover:text-white transition-colors">
-                CPS Extended Warranty
+              <Link href="/returns-policy" className="hover:text-white transition-colors">
+                Returns Policy
+              </Link>
+              <Link href="/warranty-policy" className="hover:text-white transition-colors">
+                Warranty Policy
               </Link>
             </div>
           </div>
 
           {/* Supplied Footer Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-3">
             <a
               href={GOOGLE_REVIEWS_PROFILE.placeUrl}
               target="_blank"
@@ -392,33 +364,15 @@ export function Footer({ categories, manufacturers }: FooterProps) {
                 src="/images/atl-footer-google.avif"
                 alt="Google Rating Badge"
                 loading="lazy"
-                className="h-11 w-auto rounded bg-white p-0.5 object-contain shadow-xs"
+                className="h-10 w-auto rounded bg-white p-0.5 object-contain shadow-xs"
               />
             </a>
             <img
               src="/images/atl-footer-trustpilot.avif"
               alt="Trustpilot Rating Badge"
               loading="lazy"
-              className="h-11 w-auto rounded bg-white p-0.5 object-contain shadow-xs"
+              className="h-10 w-auto rounded bg-white p-0.5 object-contain shadow-xs"
             />
-          </div>
-
-          {/* Verified B2B Highlights (No fake checkout cards) */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2">
-            <Link
-              href="/financing"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1B2029] border border-white/15 text-[11px] font-semibold text-slate-200 hover:border-[#E76127]"
-            >
-              <Landmark className="w-3.5 h-3.5 text-[#E76127]" />
-              <span>Up to 5-Yr Financing</span>
-            </Link>
-            <Link
-              href="/warranty"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1B2029] border border-white/15 text-[11px] font-semibold text-slate-200 hover:border-[#6FC030]"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#6FC030]" />
-              <span>CPS Warranty</span>
-            </Link>
           </div>
         </div>
       </div>

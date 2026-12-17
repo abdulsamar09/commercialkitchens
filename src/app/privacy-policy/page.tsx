@@ -3,7 +3,7 @@ import { SITE_CONFIG } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Privacy Policy for Commercial Kitchens commercial restaurant equipment website.',
+  description: 'Privacy Policy for Commercial Kitchens Store (commercialkitchens.store).',
 };
 
 export default function PrivacyPolicyPage() {
@@ -20,13 +20,15 @@ export default function PrivacyPolicyPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 text-sm text-slate-700 leading-relaxed">
-          <p className="p-3 rounded bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-600">
-            <strong>Notice for Client Review:</strong> Review and customize this Privacy Policy with your legal counsel before launch to reflect your exact entity name, jurisdiction, CRM/Monday.com data retention, and cookie practices.
+          <p className="p-3 rounded bg-amber-50 border border-dashed border-amber-300 text-xs text-amber-900">
+            <strong>Draft Policy — Awaiting Client Legal Approval:</strong> This Privacy Policy applies to{' '}
+            <strong>Commercial Kitchens Store</strong> (<code>https://{SITE_CONFIG.domain}</code>). Review and approve with your legal counsel before production launch to confirm Canadian privacy compliance (PIPEDA), CRM data retention, and cookie disclosures.
           </p>
           <section className="space-y-2">
             <h2 className="text-base font-extrabold text-slate-900">1. Information We Collect</h2>
             <p>
-              When you submit a Request a Quote, Financing Inquiry, Contact Form, or Newsletter subscription, we collect the contact and equipment details you provide (such as full name, business name, email address, phone number, and requested equipment models) so our sales team can respond to your inquiry.
+              When you submit a Request a Quote, Financing Inquiry, Contact Form, or Newsletter subscription on{' '}
+              <strong>{SITE_CONFIG.domain}</strong>, Commercial Kitchens Store collects the contact and equipment details you provide (such as full name, business name, email address, phone number, and requested equipment models) so our sales team can respond to your inquiry.
             </p>
           </section>
           <section className="space-y-2">

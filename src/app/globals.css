@@ -27,13 +27,18 @@
   body {
     background-color: var(--surface-page);
     color: var(--text-primary);
-    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-family: Arial, "Poppins", Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4 {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
     letter-spacing: -0.015em;
+  }
+
+  button, nav a {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
   }
 }
 

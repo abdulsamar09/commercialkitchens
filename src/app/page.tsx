@@ -1,17 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  ClipboardList,
-  Layers,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getCategories, getFeaturedProducts, getManufacturers } from '@/lib/catalog';
 import { GUIDES } from '@/data/guides';
 import { FAQS } from '@/data/faqs';
 import { ProductCard } from '@/components/ProductCard';
-import { ProductImage } from '@/components/ProductImage';
+import { ShopCategoriesGrid } from '@/components/ShopCategoriesGrid';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { HeroSlider } from '@/components/HeroSlider';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -21,7 +15,7 @@ import { GuidesSection } from '@/components/GuidesSection';
 export default function HomePage() {
   const categories = getCategories();
   const manufacturers = getManufacturers();
-  const featuredProducts = getFeaturedProducts().slice(0, 8);
+  const featuredProducts = getFeaturedProducts(14);
 
   return (
     <div>
@@ -29,7 +23,7 @@ export default function HomePage() {
       <section className="bg-white py-0 md:py-5 border-b border-slate-200">
         <div className="max-w-[1440px] mx-auto px-0 md:px-6 lg:px-8">
           <h1 className="sr-only">
-            Commercial Kitchens — Commercial Restaurant &amp; Foodservice Equipment
+            Commercial Kitchens Store — Commercial Restaurant &amp; Foodservice Equipment
           </h1>
           <HeroSlider />
         </div>
@@ -58,29 +52,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {categories.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                className="group bg-white border border-slate-200 rounded-lg p-3.5 flex flex-col items-center text-center hover:border-[#E76127] hover:shadow-md transition-all"
-              >
-                <div className="w-full h-28 bg-[#F8F9FB] rounded-md p-2 flex items-center justify-center mb-3 overflow-hidden">
-                  <ProductImage
-                    src={cat.imageUrl}
-                    alt={cat.name}
-                    category={cat.name}
-                  />
-                </div>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#E76127] transition-colors line-clamp-2 min-h-[2.25rem] flex items-center">
-                  {cat.name}
-                </h3>
-                <span className="text-[11px] text-slate-500 mt-1 tabular-nums">
-                  {cat.count.toLocaleString()} items
-                </span>
-              </Link>
-            ))}
-          </div>
+          <ShopCategoriesGrid categories={categories} initialCount={8} />
         </div>
       </section>
 
@@ -107,9 +79,9 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3">
             {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} compact />
             ))}
           </div>
         </div>
@@ -138,72 +110,17 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 border-t border-l border-slate-200 bg-white">
             {manufacturers.map((mfg) => (
               <Link
                 key={mfg.slug}
                 href={`/brands/${mfg.slug}`}
-                className="group bg-white border border-slate-200 rounded-lg p-3 flex flex-col items-center justify-between text-center hover:border-[#E76127] hover:shadow-sm transition-all"
+                aria-label={`View ${mfg.name} commercial equipment`}
+                className="group flex items-center justify-center h-24 sm:h-28 px-4 py-4 border-r border-b border-slate-200 bg-white hover:bg-slate-50/70 transition-colors"
               >
-                <BrandLogo slug={mfg.slug} name={mfg.name} className="h-16" />
-                <div className="mt-2.5 flex items-center justify-between w-full px-1">
-                  <span className="text-xs font-extrabold text-slate-900 group-hover:text-[#E76127] truncate">
-                    {mfg.name}
-                  </span>
-                  <span className="text-[11px] text-slate-500 tabular-nums shrink-0 ml-1">
-                    {mfg.count.toLocaleString()}
-                  </span>
-                </div>
+                <BrandLogo slug={mfg.slug} name={mfg.name} className="h-14 sm:h-16" borderless />
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 7: Why Choose Us (Verified Business Benefits Only) */}
-      <section className="py-14 bg-white border-b border-slate-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#E76127]">
-              Commercial B2B Sourcing
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-              Why Foodservice Operators Work With Us
-            </h2>
-            <p className="text-sm text-slate-600 mt-1">
-              Built for restaurant owners, bakeries, cafes, and commercial kitchen projects needing accurate specifications and responsive quote turnaround.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-            <div className="p-4 sm:p-6 rounded-lg border border-slate-200 bg-[#F8F9FB] min-w-0">
-              <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#6FC030] mb-2.5 sm:mb-3" />
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">Authorized Catalog Only</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                22 approved manufacturers with verified model &amp; item numbers.
-              </p>
-            </div>
-            <div className="p-4 sm:p-6 rounded-lg border border-slate-200 bg-[#F8F9FB] min-w-0">
-              <ClipboardList className="w-5 h-5 sm:w-6 sm:h-6 text-[#E76127] mb-2.5 sm:mb-3" />
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">Quote-First Workflow</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                Build multi-item quote lists for specs, freight &amp; pricing.
-              </p>
-            </div>
-            <div className="p-4 sm:p-6 rounded-lg border border-slate-200 bg-[#F8F9FB] min-w-0">
-              <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-[#E76127] mb-2.5 sm:mb-3" />
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">Published Technical Specs</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                Compare dimensions, weight, electrical specs &amp; gas BTU.
-              </p>
-            </div>
-            <div className="p-4 sm:p-6 rounded-lg border border-slate-200 bg-[#F8F9FB] min-w-0">
-              <Building2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#6FC030] mb-2.5 sm:mb-3" />
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">Financing &amp; CPS Warranty</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                Up to 5-year financing &amp; CPS warranty on qualifying units.
-              </p>
-            </div>
           </div>
         </div>
       </section>

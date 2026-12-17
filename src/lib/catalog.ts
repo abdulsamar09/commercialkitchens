@@ -48,10 +48,37 @@ export function getProductById(id: string): Product | undefined {
   return PRODUCT_BY_ID.get(id);
 }
 
-export function getFeaturedProducts(): Product[] {
-  return META.featuredIds
+export function getFeaturedProducts(limit?: number): Product[] {
+  const featured = META.featuredIds
     .map((id) => PRODUCT_BY_ID.get(id))
     .filter((p): p is Product => Boolean(p));
+
+  if (!limit || featured.length >= limit) {
+    return limit ? featured.slice(0, limit) : featured;
+  }
+
+  const seenIds = new Set(featured.map((p) => p.id));
+  const seenMfgs = new Set(featured.map((p) => p.manufacturerSlug));
+  const extras: Product[] = [];
+
+  for (const p of PRODUCTS) {
+    if (featured.length + extras.length >= limit) break;
+    if (seenIds.has(p.id) || !p.imageUrl || p.category === 'Uncategorized') continue;
+    if (!seenMfgs.has(p.manufacturerSlug)) {
+      seenIds.add(p.id);
+      seenMfgs.add(p.manufacturerSlug);
+      extras.push(p);
+    }
+  }
+
+  for (const p of PRODUCTS) {
+    if (featured.length + extras.length >= limit) break;
+    if (seenIds.has(p.id) || !p.imageUrl || p.category === 'Uncategorized') continue;
+    seenIds.add(p.id);
+    extras.push(p);
+  }
+
+  return [...featured, ...extras];
 }
 
 export function getRelatedProducts(product: Product, limit = 4): Product[] {

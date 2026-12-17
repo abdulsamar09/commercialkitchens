@@ -6,7 +6,7 @@ import { ContactForm } from '@/components/forms/ContactForm';
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
-    'Contact Commercial Kitchens for equipment inquiries, custom commercial quotes, financing information, and CPS extended warranty support.',
+    'Contact Commercial Kitchens Store in Regina, Saskatchewan for equipment inquiries, custom commercial quotes, financing information, and CPS extended warranty support.',
 };
 
 export default function ContactPage() {

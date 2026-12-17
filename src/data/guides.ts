@@ -3,6 +3,7 @@ export interface GuideArticle {
   title: string;
   category: string;
   readTime: string;
+  imageUrl: string;
   summary: string;
   sections: {
     heading: string;
@@ -16,6 +17,7 @@ export const GUIDES: GuideArticle[] = [
     title: 'How to Select the Right Commercial Oven for Your Kitchen',
     category: 'Equipment Buying Guides',
     readTime: '5 min read',
+    imageUrl: '/images/How to Select the Right Commercial Oven for Your Kitchen.avif',
     summary:
       'Compare combi ovens, speed ovens, deck and hearth pizza ovens by utility requirements (electrical vs. gas BTU), footprint, and pan capacity.',
     sections: [
@@ -47,6 +49,7 @@ export const GUIDES: GuideArticle[] = [
     title: 'Commercial Kitchen Planning: Footprint, Utilities & Workflow Zones',
     category: 'Commercial Kitchen Planning',
     readTime: '6 min read',
+    imageUrl: '/images/Commercial Kitchen Planning.avif',
     summary:
       'A practical checklist for organizing receiving, cold storage, food preparation, cooking line, warewashing, and stainless steel work areas.',
     sections: [
@@ -75,6 +78,7 @@ export const GUIDES: GuideArticle[] = [
     title: 'Sizing Commercial Coffee Brewers, Grinders & Beverage Equipment',
     category: 'Equipment Selection',
     readTime: '4 min read',
+    imageUrl: '/images/guide-beverage-coffee.avif',
     summary:
       'Key factors when specifying commercial coffee brewers, espresso systems, juice extractors, and frozen drink dispensers.',
     sections: [
@@ -97,6 +101,7 @@ export const GUIDES: GuideArticle[] = [
     title: 'Preventive Maintenance Essentials for Commercial Kitchen Equipment',
     category: 'Maintenance Guides',
     readTime: '5 min read',
+    imageUrl: '/images/Preventive Maintenance Essentials for Commercial Kitchen Equipment.webp',
     summary:
       'Protect uptime and equipment longevity with daily sanitation habits, filter checks, and optional CPS extended warranty coverage.',
     sections: [

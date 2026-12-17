@@ -10,9 +10,10 @@ import { useQuoteCart } from '@/context/QuoteCartContext';
 interface ProductCardProps {
   product: Product;
   view?: 'grid' | 'list';
+  compact?: boolean;
 }
 
-export function ProductCard({ product, view = 'grid' }: ProductCardProps) {
+export function ProductCard({ product, view = 'grid', compact = false }: ProductCardProps) {
   const { items, addItem } = useQuoteCart();
   const inQuoteList = items.some((i) => i.id === product.id);
 
@@ -137,7 +138,9 @@ export function ProductCard({ product, view = 'grid' }: ProductCardProps) {
     <article className="bg-white border border-slate-200 rounded-lg flex flex-col overflow-hidden hover:border-slate-300 hover:shadow-md transition-all min-w-0">
       <Link
         href={`/product/${product.slug}`}
-        className="relative h-36 sm:h-52 bg-white border-b border-slate-100 p-2.5 sm:p-4 flex items-center justify-center overflow-hidden group"
+        className={`relative bg-white border-b border-slate-100 flex items-center justify-center overflow-hidden group ${
+          compact ? 'h-24 sm:h-32 p-2 sm:p-3' : 'h-36 sm:h-52 p-2.5 sm:p-4'
+        }`}
       >
         <div className="w-full h-full flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.02]">
           <ProductImage
@@ -150,50 +153,50 @@ export function ProductCard({ product, view = 'grid' }: ProductCardProps) {
         </div>
       </Link>
 
-      <div className="p-2.5 sm:p-4 flex-1 flex flex-col min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-1 sm:gap-2 mb-1 sm:mb-1.5">
+      <div className={`flex-1 flex flex-col min-w-0 ${compact ? 'p-1.5 sm:p-2.5' : 'p-2.5 sm:p-4'}`}>
+        <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
           <Link
             href={`/brands/${product.manufacturerSlug}`}
-            className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#E76127] hover:underline truncate"
+            className={`font-bold uppercase tracking-wider text-[#E76127] hover:underline truncate ${
+              compact ? 'text-[9px] sm:text-[10px]' : 'text-[10px] sm:text-[11px]'
+            }`}
           >
             {product.manufacturer}
           </Link>
-          {product.model ? (
-            <span className="text-[10px] sm:text-[11px] font-mono text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded truncate max-w-[95px] sm:max-w-[130px] tabular-nums">
-              {product.model}
-            </span>
-          ) : product.itemNumber ? (
-            <span className="text-[10px] sm:text-[11px] font-mono text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded truncate max-w-[95px] sm:max-w-[130px] tabular-nums">
-              #{product.itemNumber}
-            </span>
-          ) : null}
         </div>
 
-        <Link href={`/product/${product.slug}`} className="group mb-2.5">
-          <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#E76127] transition-colors line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem]">
+        <Link href={`/product/${product.slug}`} className={`group ${compact ? 'mb-1.5 sm:mb-2' : 'mb-2.5'}`}>
+          <h3
+            className={`font-bold text-slate-900 group-hover:text-[#E76127] transition-colors line-clamp-2 ${
+              compact
+                ? 'text-[11px] sm:text-xs leading-snug min-h-[1.9rem] sm:min-h-[2rem]'
+                : 'text-xs sm:text-sm min-h-[2rem] sm:min-h-[2.5rem]'
+            }`}
+          >
             {product.title}
           </h3>
         </Link>
 
-        <div className="mt-auto pt-2 sm:pt-3 border-t border-slate-100 flex flex-col gap-1.5 sm:gap-2">
-          <div className="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-slate-500">
+        <div className={`mt-auto border-t border-slate-100 flex flex-col ${compact ? 'pt-1.5 gap-1.5' : 'pt-2 sm:pt-3 gap-1.5 sm:gap-2'}`}>
+          <div className={`flex items-center justify-between gap-1 text-slate-500 ${compact ? 'text-[9px] sm:text-[10px]' : 'text-[10px] sm:text-[11px]'}`}>
             <span className="truncate">{product.subcategory}</span>
-            {product.itemNumber && (
-              <span className="hidden sm:inline font-mono shrink-0 ml-2 tabular-nums">Item #{product.itemNumber}</span>
-            )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 mt-0.5 sm:mt-1">
+          <div className={`grid gap-1 sm:gap-1.5 mt-0.5 ${compact ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 sm:gap-2 sm:mt-1'}`}>
             <Link
               href={`/product/${product.slug}`}
-              className="inline-flex items-center justify-center px-2 py-1.5 sm:px-2.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md hover:bg-slate-100 hover:border-slate-300 transition-colors text-center"
+              className={`inline-flex items-center justify-center font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md hover:bg-slate-100 hover:border-slate-300 transition-colors text-center ${
+                compact ? 'px-1.5 py-1 text-[10px] sm:text-[11px]' : 'px-2 py-1.5 sm:px-2.5 sm:py-2 text-[11px] sm:text-xs'
+              }`}
             >
               View Details
             </Link>
             <button
               type="button"
               onClick={handleAddToQuote}
-              className={`inline-flex items-center justify-center gap-1 px-2 py-1.5 sm:px-2.5 sm:py-2 text-[11px] sm:text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1 font-semibold rounded-md transition-colors cursor-pointer ${
+                compact ? 'px-1.5 py-1 text-[10px] sm:text-[11px]' : 'px-2 py-1.5 sm:px-2.5 sm:py-2 text-[11px] sm:text-xs'
+              } ${
                 inQuoteList
                   ? 'bg-[#2F6C09] text-white hover:bg-[#245307]'
                   : 'bg-[#E76127] text-white hover:bg-[#CF4F19]'
@@ -201,7 +204,7 @@ export function ProductCard({ product, view = 'grid' }: ProductCardProps) {
             >
               {inQuoteList ? (
                 <>
-                  <Check className="w-3.5 h-3.5" />
+                  <Check className="w-3 h-3" />
                   In Quote
                 </>
               ) : (

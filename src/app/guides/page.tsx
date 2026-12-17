@@ -31,23 +31,34 @@ export default function GuidesPage() {
           <Link
             key={guide.slug}
             href={`/guides/${guide.slug}`}
-            className="group bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between hover:border-[#E76127] hover:shadow-md transition-all"
+            className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-[#E76127] hover:shadow-md transition-all"
           >
-            <div>
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#E76127] mb-2">
-                <span>{guide.category}</span>
-                <span className="text-slate-400 font-normal">{guide.readTime}</span>
-              </div>
-              <h2 className="text-xl font-extrabold text-slate-900 group-hover:text-[#E76127] transition-colors">
-                {guide.title}
-              </h2>
-              <p className="text-sm text-slate-600 mt-2.5 leading-relaxed">{guide.summary}</p>
+            <div className="aspect-[16/9] w-full bg-slate-100 overflow-hidden border-b border-slate-200">
+              <img
+                src={encodeURI(guide.imageUrl)}
+                alt={guide.title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E76127] mt-5 pt-4 border-t border-slate-100">
-              <BookOpen className="w-4 h-4" />
-              Read Full Guide
-              <ArrowRight className="w-3.5 h-3.5" />
-            </span>
+            <div className="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#E76127] mb-2">
+                  <span>{guide.category}</span>
+                  <span className="text-slate-400 font-normal">{guide.readTime}</span>
+                </div>
+                <h2 className="text-xl font-extrabold text-slate-900 group-hover:text-[#E76127] transition-colors">
+                  {guide.title}
+                </h2>
+                <p className="text-sm text-slate-600 mt-2.5 leading-relaxed">{guide.summary}</p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E76127] mt-5 pt-4 border-t border-slate-100">
+                <BookOpen className="w-4 h-4" />
+                Read Full Guide
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
           </Link>
         ))}
       </div>
