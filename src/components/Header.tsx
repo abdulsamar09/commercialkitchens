@@ -101,8 +101,8 @@ export function Header({ categories, manufacturers }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-xs">
-      {/* Top Announcement Bar */}
-      <div className="bg-[#14181F] text-slate-200 text-xs border-b border-white/10">
+      {/* Top Announcement Bar (desktop/tablet only) */}
+      <div className="hidden md:block bg-[#14181F] text-slate-200 text-xs border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
@@ -302,10 +302,10 @@ export function Header({ categories, manufacturers }: HeaderProps) {
                 'categorySlug' in item
                   ? item.categorySlug
                   : item.label === 'Shop All'
-                  ? 'shop-all'
-                  : item.label === 'Brands'
-                  ? 'brands'
-                  : null;
+                    ? 'shop-all'
+                    : item.label === 'Brands'
+                      ? 'brands'
+                      : null;
 
               return (
                 <li
@@ -314,9 +314,8 @@ export function Header({ categories, manufacturers }: HeaderProps) {
                 >
                   <Link
                     href={item.href}
-                    className={`inline-flex items-center gap-1 px-2.5 py-3 whitespace-nowrap transition-colors hover:text-[#E76127] ${
-                      activeMega && activeMega === megaKey ? 'text-[#E76127]' : 'text-slate-100'
-                    }`}
+                    className={`inline-flex items-center gap-1 px-2.5 py-3 whitespace-nowrap transition-colors hover:text-[#E76127] ${activeMega && activeMega === megaKey ? 'text-[#E76127]' : 'text-slate-100'
+                      }`}
                   >
                     <span>{item.label}</span>
                     {hasMega && <ChevronDown className="w-3.5 h-3.5 opacity-70" />}

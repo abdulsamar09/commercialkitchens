@@ -25,9 +25,9 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Section 1: Hero Banner Slider (AtlanticSE-inspired clean container) */}
-      <section className="bg-white py-5 border-b border-slate-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Section 1: Hero Banner Slider (Full-width on mobile, boxed container on desktop) */}
+      <section className="bg-white py-0 md:py-5 border-b border-slate-200">
+        <div className="max-w-[1440px] mx-auto px-0 md:px-6 lg:px-8">
           <h1 className="sr-only">
             Commercial Kitchens — Commercial Restaurant &amp; Foodservice Equipment
           </h1>

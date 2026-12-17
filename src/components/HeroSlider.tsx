@@ -54,7 +54,7 @@ export function HeroSlider() {
 
   return (
     <div
-      className="relative w-full rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-white group"
+      className="relative w-full md:rounded-xl overflow-hidden md:border md:border-slate-200 md:shadow-sm bg-white group"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       role="region"
@@ -80,12 +80,12 @@ export function HeroSlider() {
               loading={idx === 0 ? 'eager' : 'lazy'}
               className="hidden md:block w-full h-auto object-contain"
             />
-            {/* Mobile Portrait Banner (below md) */}
+            {/* Mobile Portrait Banner (below md — full width, edge-to-edge) */}
             <img
               src={slide.mobileSrc}
               alt={slide.alt}
               loading={idx === 0 ? 'eager' : 'lazy'}
-              className="block md:hidden w-full h-auto max-h-[82vh] object-contain mx-auto bg-white"
+              className="block md:hidden w-full h-auto"
             />
           </Link>
         ))}
