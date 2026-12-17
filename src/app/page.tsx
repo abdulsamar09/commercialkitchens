@@ -175,32 +175,32 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="p-6 rounded-lg border border-slate-200 bg-[#F8F9FB]">
-              <CheckCircle2 className="w-6 h-6 text-[#6FC030] mb-3" />
-              <h3 className="text-base font-bold text-slate-900">Authorized Catalog Only</h3>
-              <p className="text-sm text-slate-600 mt-1.5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <div className="p-4 sm:p-6 rounded-lg border border-slate-200 bg-[#F8F9FB] min-w-0">
+              <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#6FC030] mb-2.5 sm:mb-3" />
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">Authorized Catalog Only</h3>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
                 Every SKU is sourced from our 22 approved commercial manufacturers with preserved model and item numbers.
               </p>
             </div>
-            <div className="p-6 rounded-lg border border-slate-200 bg-[#F8F9FB]">
-              <ClipboardList className="w-6 h-6 text-[#E76127] mb-3" />
-              <h3 className="text-base font-bold text-slate-900">Quote-First Workflow</h3>
-              <p className="text-sm text-slate-600 mt-1.5">
+            <div className="p-4 sm:p-6 rounded-lg border border-slate-200 bg-[#F8F9FB] min-w-0">
+              <ClipboardList className="w-5 h-5 sm:w-6 sm:h-6 text-[#E76127] mb-2.5 sm:mb-3" />
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">Quote-First Workflow</h3>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
                 Build multi-item equipment quote lists across categories so our team can confirm specs, freight, and project pricing.
               </p>
             </div>
-            <div className="p-6 rounded-lg border border-slate-200 bg-[#F8F9FB]">
-              <Layers className="w-6 h-6 text-[#E76127] mb-3" />
-              <h3 className="text-base font-bold text-slate-900">Published Technical Specs</h3>
-              <p className="text-sm text-slate-600 mt-1.5">
+            <div className="p-4 sm:p-6 rounded-lg border border-slate-200 bg-[#F8F9FB] min-w-0">
+              <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-[#E76127] mb-2.5 sm:mb-3" />
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">Published Technical Specs</h3>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
                 Filter and compare equipment by dimensions, weight, electrical requirements, and gas BTU directly from catalog records.
               </p>
             </div>
-            <div className="p-6 rounded-lg border border-slate-200 bg-[#F8F9FB]">
-              <Building2 className="w-6 h-6 text-[#6FC030] mb-3" />
-              <h3 className="text-base font-bold text-slate-900">Financing &amp; CPS Warranty</h3>
-              <p className="text-sm text-slate-600 mt-1.5">
+            <div className="p-4 sm:p-6 rounded-lg border border-slate-200 bg-[#F8F9FB] min-w-0">
+              <Building2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#6FC030] mb-2.5 sm:mb-3" />
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">Financing &amp; CPS Warranty</h3>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
                 Request up to 5-year commercial financing inquiries and CPS extended warranty options on qualifying units.
               </p>
             </div>
