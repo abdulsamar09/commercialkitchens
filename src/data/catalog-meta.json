@@ -1,0 +1,2021 @@
+{
+  "generatedAt": "2026-12-16T21:15:54.470Z",
+  "totalProducts": 5877,
+  "categorizedProducts": 5871,
+  "uncategorizedCount": 6,
+  "categories": [
+    {
+      "name": "Bakery & Pizza Equipment",
+      "slug": "bakery-and-pizza-equipment",
+      "count": 578,
+      "imageUrl": "https://omcan.com/file_thumb/bdfa9aa8-3e86-4254-beaf-2a04d7a62751.webp",
+      "subcategories": [
+        {
+          "name": "Bakery Display Cases",
+          "slug": "bakery-display-cases",
+          "count": 18,
+          "imageUrl": "https://omcan.com/file_thumb/352466c1-43a9-440d-aa45-dc4149792e9c.webp"
+        },
+        {
+          "name": "Bakeware",
+          "slug": "bakeware",
+          "count": 61,
+          "imageUrl": "https://omcan.com/file_thumb/5bf528a8-1a28-43c3-b2b8-ec47ca6630cf.webp"
+        },
+        {
+          "name": "Baking Speed Ovens",
+          "slug": "baking-speed-ovens",
+          "count": 3,
+          "imageUrl": "https://www.unox.com/unox/media/contents/commercial-speed-oven-XAMA-01NS-MCDS-electric.png"
+        },
+        {
+          "name": "Dough Preparation Equipment",
+          "slug": "dough-preparation-equipment",
+          "count": 61,
+          "imageUrl": "https://omcan.com/file_thumb/bdfa9aa8-3e86-4254-beaf-2a04d7a62751.webp"
+        },
+        {
+          "name": "Pasta Dies & Extruder Accessories",
+          "slug": "pasta-dies-and-extruder-accessories",
+          "count": 194,
+          "imageUrl": "https://omcan.com/file_thumb/3e5e8c93-5977-466c-b925-315b716e9716.jpg"
+        },
+        {
+          "name": "Pasta Machines",
+          "slug": "pasta-machines",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/7ece8978-c88d-4539-b0bb-95b0da01816c.jpg"
+        },
+        {
+          "name": "Pasta Moulds & Accessories",
+          "slug": "pasta-moulds-and-accessories",
+          "count": 7,
+          "imageUrl": null
+        },
+        {
+          "name": "Pizza Equipment & Supplies",
+          "slug": "pizza-equipment-and-supplies",
+          "count": 129,
+          "imageUrl": "https://omcan.com/file_thumb/daba8eab-4811-4d29-8568-1a2df977b23c.webp"
+        },
+        {
+          "name": "Pizza Ovens",
+          "slug": "pizza-ovens",
+          "count": 96,
+          "imageUrl": "https://omcan.com/file_thumb/2dfafe47-a1b7-4085-8602-e8526c2f3831.jpg"
+        },
+        {
+          "name": "Proofers & Retarders",
+          "slug": "proofers-and-retarders",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/72f83c72-34d0-4d97-97f7-56477944dd3a.webp"
+        }
+      ]
+    },
+    {
+      "name": "Cleaning Products",
+      "slug": "cleaning-products",
+      "count": 196,
+      "imageUrl": "https://omcan.com/file_thumb/451b5efe-04ca-4ad1-80bb-893cfd26c690.jpg",
+      "subcategories": [
+        {
+          "name": "Air Movers",
+          "slug": "air-movers",
+          "count": 1,
+          "imageUrl": "https://www.nilfisk.com/product-images-1025/AM2400D-OL-Rt-ps-Original-JNUCTCB.webp"
+        },
+        {
+          "name": "Carpet Extractors",
+          "slug": "carpet-extractors",
+          "count": 3,
+          "imageUrl": "https://www.nilfisk.com/product-images-1025/ES300-ST-OL-Rt-ps-Original-JPLUJEP.webp"
+        },
+        {
+          "name": "Chemicals & Detergents",
+          "slug": "chemicals-and-detergents",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/bd0b8607-5258-4fa0-8085-e0702fa9345c.webp"
+        },
+        {
+          "name": "Cleaning Supplies",
+          "slug": "cleaning-supplies",
+          "count": 19,
+          "imageUrl": "https://omcan.com/file_thumb/f7f93aab-4f0e-4056-9fb8-35a35fca3c42.jpg"
+        },
+        {
+          "name": "Cleaning Tools",
+          "slug": "cleaning-tools",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/58dfddb3-55a7-4673-ae9c-39fe296730c9.jpg"
+        },
+        {
+          "name": "Dispensers",
+          "slug": "dispensers",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/f6b098a8-abd5-4839-b1a1-a654975eb708.jpg"
+        },
+        {
+          "name": "Filters",
+          "slug": "filters",
+          "count": 6,
+          "imageUrl": "https://omcan.com/file_thumb/bfaa53f2-ecc8-4576-b245-a4b914f99e3f.jpg"
+        },
+        {
+          "name": "First Aid",
+          "slug": "first-aid",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/12436917-50b7-42c0-beb5-1562dbea0153.jpg"
+        },
+        {
+          "name": "Floor Machines & Burnishers",
+          "slug": "floor-machines-and-burnishers",
+          "count": 2,
+          "imageUrl": "https://www.nilfisk.com/product-images-1025/FM40-ST-OL-Rt-ps-Original-JPJCPNS.webp"
+        },
+        {
+          "name": "Floor Mats",
+          "slug": "floor-mats",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/50152bc9-b3ba-40d4-ab9e-0066c0e01ec2.jpg"
+        },
+        {
+          "name": "Gloves",
+          "slug": "gloves",
+          "count": 18,
+          "imageUrl": "https://omcan.com/file_thumb/d8d91c6b-1b5c-40f2-993f-0e153178901d.jpg"
+        },
+        {
+          "name": "Pressure Washers",
+          "slug": "pressure-washers",
+          "count": 1,
+          "imageUrl": "https://www.nilfisk.com/media/voto2bdz/mobile-pressure-washers-man-washing-barn.jpg"
+        },
+        {
+          "name": "Safety & PPE",
+          "slug": "safety-and-ppe",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/451b5efe-04ca-4ad1-80bb-893cfd26c690.jpg"
+        },
+        {
+          "name": "Scrubber Dryers",
+          "slug": "scrubber-dryers",
+          "count": 81,
+          "imageUrl": "https://www.nilfisk.com/product-images-1025/Dryft-right-ps-Original-JLHPHLF.webp"
+        },
+        {
+          "name": "Sweepers",
+          "slug": "sweepers",
+          "count": 7,
+          "imageUrl": "https://www.nilfisk.com/product-images-1025/SW900-wht-Rt-ps-Original-JPLCPCM.webp"
+        },
+        {
+          "name": "Vacuum Cleaners",
+          "slug": "vacuum-cleaners",
+          "count": 10,
+          "imageUrl": "https://www.nilfisk.com/media/ywaevrgx/nilfisk_vhs011_acd_industrial_vacuum.jpg"
+        },
+        {
+          "name": "Waste & Recycling Containers",
+          "slug": "waste-and-recycling-containers",
+          "count": 17,
+          "imageUrl": "https://omcan.com/file_thumb/9e27c27f-6652-4000-b7b2-633f4fb6bd61.webp"
+        },
+        {
+          "name": "Wet/Dry Vacuums",
+          "slug": "wet-dry-vacuums",
+          "count": 4,
+          "imageUrl": null
+        }
+      ]
+    },
+    {
+      "name": "Coffee, Tea & Beverage",
+      "slug": "coffee-tea-and-beverage",
+      "count": 138,
+      "imageUrl": "https://omcan.com/file_thumb/5f0e69ef-5b40-49ac-84d5-9716510217fc.jpg",
+      "subcategories": [
+        {
+          "name": "Beverage Dispensers",
+          "slug": "beverage-dispensers",
+          "count": 22,
+          "imageUrl": "https://omcan.com/file_thumb/8e955887-210c-4bbb-abe6-b0afe54fcef6.webp"
+        },
+        {
+          "name": "Bubble Tea Equipment",
+          "slug": "bubble-tea-equipment",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/2facbc2b-1a57-421d-9096-15a90a67b594.jpg"
+        },
+        {
+          "name": "Coffee Brewers",
+          "slug": "coffee-brewers",
+          "count": 26,
+          "imageUrl": "https://omcan.com/file_thumb/b2471ac8-f506-4991-987a-aca53a274595.jpg"
+        },
+        {
+          "name": "Coffee Equipment & Supplies",
+          "slug": "coffee-equipment-and-supplies",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/0d5a4512-a2c4-4d79-84b3-1213558b7586.webp"
+        },
+        {
+          "name": "Coffee Grinders",
+          "slug": "coffee-grinders",
+          "count": 19,
+          "imageUrl": "https://omcan.com/file_thumb/145ec429-3013-4914-b2fe-8be409e0b748.webp"
+        },
+        {
+          "name": "Coffee Servers & Warmers",
+          "slug": "coffee-servers-and-warmers",
+          "count": 10,
+          "imageUrl": "https://omcan.com/file_thumb/df7362f0-bbc1-450c-8b85-1fe54c027a6e.webp"
+        },
+        {
+          "name": "Drink Mixers",
+          "slug": "drink-mixers",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/d4d1b903-808e-457d-988f-ac9cfde037c8.jpg"
+        },
+        {
+          "name": "Espresso Machines",
+          "slug": "espresso-machines",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/21ef6f00-d939-42a0-9004-c09ccd64eaf8.webp"
+        },
+        {
+          "name": "Hot Chocolate Dispensers",
+          "slug": "hot-chocolate-dispensers",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/2c447863-6ea8-4a72-9ec4-06c8a9ca5e8e.webp"
+        },
+        {
+          "name": "Hot Water Dispensers",
+          "slug": "hot-water-dispensers",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/80e10455-42de-48dd-90b7-964032c6bd1d.webp"
+        },
+        {
+          "name": "Iced Tea Brewers",
+          "slug": "iced-tea-brewers",
+          "count": 4,
+          "imageUrl": "https://res.cloudinary.com/bunn-assets/image/upload/c_scale,h_1200/v1/site-2/development/JPG/52000.0101_ITB-LP_1.jpg"
+        },
+        {
+          "name": "Milk Frothing & Pitchers",
+          "slug": "milk-frothing-and-pitchers",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/d2de89ce-b597-497b-ac7f-c5d49e4a19b9.webp"
+        },
+        {
+          "name": "Slush & Frozen Drink Machines",
+          "slug": "slush-and-frozen-drink-machines",
+          "count": 21,
+          "imageUrl": "https://omcan.com/file_thumb/5f0e69ef-5b40-49ac-84d5-9716510217fc.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Commercial Sinks & Accessories",
+      "slug": "commercial-sinks-and-accessories",
+      "count": 233,
+      "imageUrl": "https://omcan.com/file_thumb/2bfdb841-ae80-4228-8eb2-2318e504d90f.jpg",
+      "subcategories": [
+        {
+          "name": "Faucets",
+          "slug": "faucets",
+          "count": 17,
+          "imageUrl": "https://omcan.com/file_thumb/591fd0b9-6d87-4d82-8735-b81421c90dcb.jpg"
+        },
+        {
+          "name": "Grease Traps & Interceptors",
+          "slug": "grease-traps-and-interceptors",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/bd280c84-477b-4221-8e9b-865154a1a7a3.jpg"
+        },
+        {
+          "name": "Hand Sinks",
+          "slug": "hand-sinks",
+          "count": 11,
+          "imageUrl": "https://omcan.com/file_thumb/458873a7-e2e5-4890-b8c2-4478e67b50a7.jpg"
+        },
+        {
+          "name": "Liquor Displays",
+          "slug": "liquor-displays",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/3cd3165d-cca2-4fb8-a050-1940e7284cba.jpg"
+        },
+        {
+          "name": "Mop Sinks",
+          "slug": "mop-sinks",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/e2dfbe49-f137-45c8-96f8-ac01bd51e578.webp"
+        },
+        {
+          "name": "Plumbing & Drainage",
+          "slug": "plumbing-and-drainage",
+          "count": 7,
+          "imageUrl": "https://omcan.com/file_thumb/2bfdb841-ae80-4228-8eb2-2318e504d90f.jpg"
+        },
+        {
+          "name": "Pre-Rinse Units",
+          "slug": "pre-rinse-units",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/14d99cc3-04ae-40f5-8bbf-42c63213cc58.jpg"
+        },
+        {
+          "name": "Sink Parts & Accessories",
+          "slug": "sink-parts-and-accessories",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/2bd6a8e7-e4a9-430d-bd65-9bc3d3dc7c56.jpg"
+        },
+        {
+          "name": "Sink Tables",
+          "slug": "sink-tables",
+          "count": 16,
+          "imageUrl": "https://omcan.com/file_thumb/e546cd7e-c78a-410a-a407-0252f3aab9fa.webp"
+        },
+        {
+          "name": "Sinks",
+          "slug": "sinks",
+          "count": 159,
+          "imageUrl": "https://omcan.com/file_thumb/d1996ae0-bab8-480f-bd70-af2ab526216f.webp"
+        }
+      ]
+    },
+    {
+      "name": "Cooking Equipment",
+      "slug": "cooking-equipment",
+      "count": 543,
+      "imageUrl": "https://omcan.com/file_thumb/d2b58a8d-7da3-4a65-9b8b-8cd8aa83d366.webp",
+      "subcategories": [
+        {
+          "name": "Broilers",
+          "slug": "broilers",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/c03b7658-3e55-43da-b5fd-7586832e4518.jpg"
+        },
+        {
+          "name": "Burners & Cooking Accessories",
+          "slug": "burners-and-cooking-accessories",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/59651481-e97b-49fc-aa3b-0f6a5d3f4119.jpg"
+        },
+        {
+          "name": "Catering Trailers",
+          "slug": "catering-trailers",
+          "count": 1,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/03/Ultimate-Caterer-Trailers-3-Copy.webp"
+        },
+        {
+          "name": "Charbroilers",
+          "slug": "charbroilers",
+          "count": 15,
+          "imageUrl": "https://omcan.com/file_thumb/0c451cc0-a48b-45dc-9b25-36c9826953a9.jpg"
+        },
+        {
+          "name": "Chicken Cookers & Grills",
+          "slug": "chicken-cookers-and-grills",
+          "count": 5,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/03/BBQ144-Commercial-Chicken-Cooker-Trailer-4-pit.webp"
+        },
+        {
+          "name": "Chocolate Fountains",
+          "slug": "chocolate-fountains",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/0f1e28ff-2ea4-4356-b6bd-6d3ff8cbf7ac.webp"
+        },
+        {
+          "name": "Combi Oven Accessories",
+          "slug": "combi-oven-accessories",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/6075cc0c-a719-417d-b88e-00458b25ab31.jpg"
+        },
+        {
+          "name": "Combi Ovens",
+          "slug": "combi-ovens",
+          "count": 83,
+          "imageUrl": "https://www.unox.com/unox/media/contents/commercial-combi-oven-XADA-06FS-GXLS-ET-gas.png"
+        },
+        {
+          "name": "Combi Speed Ovens",
+          "slug": "combi-speed-ovens",
+          "count": 8,
+          "imageUrl": "https://www.unox.com/unox/media/contents/commercial-combi-speed-oven-XAPA-0523-EXRS-ET-electric.png"
+        },
+        {
+          "name": "Concession Equipment",
+          "slug": "concession-equipment",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/d355537a-d136-475b-81ca-eadba586f59c.jpg"
+        },
+        {
+          "name": "Contact Grills",
+          "slug": "contact-grills",
+          "count": 1,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/03/InstantBurger_Cooked_Burgers.webp"
+        },
+        {
+          "name": "Convection Ovens",
+          "slug": "convection-ovens",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/a93301b8-aabe-4c74-b5bf-a809d3d34cd3.webp"
+        },
+        {
+          "name": "Conveyor Ovens",
+          "slug": "conveyor-ovens",
+          "count": 1,
+          "imageUrl": null
+        },
+        {
+          "name": "Cotton Candy Machines",
+          "slug": "cotton-candy-machines",
+          "count": 8,
+          "imageUrl": "https://omcan.com/file_thumb/05bb9bba-eedb-4ef3-9bcd-101578990054.jpg"
+        },
+        {
+          "name": "Deep Fryers",
+          "slug": "deep-fryers",
+          "count": 42,
+          "imageUrl": "https://omcan.com/file_thumb/46abcb0c-4c44-4a05-901c-a6fbce15bc5b.webp"
+        },
+        {
+          "name": "Fryer Accessories",
+          "slug": "fryer-accessories",
+          "count": 37,
+          "imageUrl": "https://omcan.com/file_thumb/cc12014c-b07b-46d3-ac5f-1acc76c1d66c.webp"
+        },
+        {
+          "name": "Fryer Oil Filtration",
+          "slug": "fryer-oil-filtration",
+          "count": 7,
+          "imageUrl": "https://omcan.com/file_thumb/a523bb71-7026-46b1-8c33-ebe98f16617d.webp"
+        },
+        {
+          "name": "Fryer Oil Handling",
+          "slug": "fryer-oil-handling",
+          "count": 1,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/02/Oil-Caddy.webp"
+        },
+        {
+          "name": "Gas Hoses & Connectors",
+          "slug": "gas-hoses-and-connectors",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/35cf712d-0a9d-4e0d-9012-ff3580e1744e.jpg"
+        },
+        {
+          "name": "Griddles",
+          "slug": "griddles",
+          "count": 37,
+          "imageUrl": "https://omcan.com/file_thumb/6290095a-474e-4dc4-baf7-91e0bf6bd7e6.webp"
+        },
+        {
+          "name": "Grill Accessories",
+          "slug": "grill-accessories",
+          "count": 18,
+          "imageUrl": "https://omcan.com/file_thumb/d2b58a8d-7da3-4a65-9b8b-8cd8aa83d366.webp"
+        },
+        {
+          "name": "Grills",
+          "slug": "grills",
+          "count": 33,
+          "imageUrl": "https://omcan.com/file_thumb/8d8c00b6-173f-41f7-a154-5c2cb2145d5a.jpg"
+        },
+        {
+          "name": "Hot Dog Equipment",
+          "slug": "hot-dog-equipment",
+          "count": 6,
+          "imageUrl": "https://omcan.com/file_thumb/e774827b-b88c-48b0-a1e6-1be66f5928ed.jpg"
+        },
+        {
+          "name": "Hot Plates & Burners",
+          "slug": "hot-plates-and-burners",
+          "count": 12,
+          "imageUrl": "https://omcan.com/file_thumb/0a6b1155-1046-4354-9309-49a84481ad05.jpg"
+        },
+        {
+          "name": "Induction Cookers & Ranges",
+          "slug": "induction-cookers-and-ranges",
+          "count": 6,
+          "imageUrl": "https://omcan.com/file_thumb/ded92f45-2612-4bbb-9f53-ce4b3d7a372e.jpg"
+        },
+        {
+          "name": "Kebab Cutters",
+          "slug": "kebab-cutters",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/503ea124-2f17-4312-8304-969965561142.jpg"
+        },
+        {
+          "name": "Microwave Ovens",
+          "slug": "microwave-ovens",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/6dd4e51c-c1f5-4342-96d6-1cf6fa5f0237.webp"
+        },
+        {
+          "name": "Panini & Contact Grills",
+          "slug": "panini-and-contact-grills",
+          "count": 21,
+          "imageUrl": "https://omcan.com/file_thumb/4c282564-8484-4e51-9d19-3112fd581dc7.jpg"
+        },
+        {
+          "name": "Pasta & Noodle Cookers",
+          "slug": "pasta-and-noodle-cookers",
+          "count": 14,
+          "imageUrl": "https://omcan.com/file_thumb/104345f5-dd3f-43c0-9575-15b936710dc4.webp"
+        },
+        {
+          "name": "Pig Roasters",
+          "slug": "pig-roasters",
+          "count": 14,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/03/PR60T-60%E2%80%B3-Charcoal-Pig-Roaster-Trailer.webp"
+        },
+        {
+          "name": "Pizza Ovens",
+          "slug": "pizza-ovens",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/629b95eb-28f0-4418-91ea-46b51ef9f35c.jpg"
+        },
+        {
+          "name": "Popcorn Machines",
+          "slug": "popcorn-machines",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/419e96b0-e15d-493c-a947-9882deb0dd43.webp"
+        },
+        {
+          "name": "Pressure Fryers",
+          "slug": "pressure-fryers",
+          "count": 5,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/03/E-Series24.webp"
+        },
+        {
+          "name": "Ranges & Cooktops",
+          "slug": "ranges-and-cooktops",
+          "count": 22,
+          "imageUrl": "https://omcan.com/file_thumb/982b68cd-05b9-4fd2-b7c9-f91ea8ee2c80.webp"
+        },
+        {
+          "name": "Rotisseries",
+          "slug": "rotisseries",
+          "count": 7,
+          "imageUrl": "https://omcan.com/file_thumb/d789fb82-1925-4eec-b65d-e1c6a6d451d5.webp"
+        },
+        {
+          "name": "Salamanders & Cheesemelters",
+          "slug": "salamanders-and-cheesemelters",
+          "count": 7,
+          "imageUrl": "https://omcan.com/file_thumb/40c521ad-4fc5-45e8-bdae-9daf9242004f.jpg"
+        },
+        {
+          "name": "Smoker Controls & Accessories",
+          "slug": "smoker-controls-and-accessories",
+          "count": 1,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/02/Touch-Screen-Controller-1.webp"
+        },
+        {
+          "name": "Smokers & BBQ Pits",
+          "slug": "smokers-and-bbq-pits",
+          "count": 23,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/03/BX25-Box-Smoker-Cabinet.webp"
+        },
+        {
+          "name": "Soup Kettles",
+          "slug": "soup-kettles",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/ec2494c6-cf17-4cdd-adf3-fc8320c4fcc1.jpg"
+        },
+        {
+          "name": "Sous Vide & Circulators",
+          "slug": "sous-vide-and-circulators",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/b790e974-65c0-46c4-a370-3f78233875df.jpg"
+        },
+        {
+          "name": "Steamers",
+          "slug": "steamers",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/6e47256c-1394-44cf-88de-997dae8ed222.jpg"
+        },
+        {
+          "name": "Stock Pot Ranges",
+          "slug": "stock-pot-ranges",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/af4eec69-48f3-4902-9499-99a97ec677f2.webp"
+        },
+        {
+          "name": "Tandoor Ovens",
+          "slug": "tandoor-ovens",
+          "count": 8,
+          "imageUrl": "https://omcan.com/file_thumb/5d37d565-1508-4c96-aabd-739dea1515b1.webp"
+        },
+        {
+          "name": "Toasters",
+          "slug": "toasters",
+          "count": 7,
+          "imageUrl": "https://omcan.com/file_thumb/0cd82924-c3ad-4f22-854e-8f80dfd4a83f.webp"
+        },
+        {
+          "name": "Ventless Fryers",
+          "slug": "ventless-fryers",
+          "count": 2,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/03/VF-2-SmartTouch-3.webp"
+        },
+        {
+          "name": "Vertical Broilers & Kebab Equipment",
+          "slug": "vertical-broilers-and-kebab-equipment",
+          "count": 24,
+          "imageUrl": "https://omcan.com/file_thumb/6b3e0de0-2b6d-4ee9-a264-0a7f8d1e6bd2.jpg"
+        },
+        {
+          "name": "Waffle Makers",
+          "slug": "waffle-makers",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/63e47004-007a-4e52-811d-7fda79cdd46c.jpg"
+        },
+        {
+          "name": "Wok Ranges",
+          "slug": "wok-ranges",
+          "count": 13,
+          "imageUrl": "https://omcan.com/file_thumb/7617c572-d092-43d6-91d3-f8dca066bd98.webp"
+        }
+      ]
+    },
+    {
+      "name": "Dishwashing & Warewashing",
+      "slug": "dishwashing-and-warewashing",
+      "count": 113,
+      "imageUrl": "https://omcan.com/file_thumb/77e97da5-b407-4076-bf41-6ae777cd983e.webp",
+      "subcategories": [
+        {
+          "name": "Dish & Glass Racks",
+          "slug": "dish-and-glass-racks",
+          "count": 15,
+          "imageUrl": "https://omcan.com/file_thumb/b3bec7de-6743-43aa-8375-4adb00e30616.jpg"
+        },
+        {
+          "name": "Dish Tables",
+          "slug": "dish-tables",
+          "count": 48,
+          "imageUrl": "https://omcan.com/file_thumb/77e97da5-b407-4076-bf41-6ae777cd983e.webp"
+        },
+        {
+          "name": "Dishwashers",
+          "slug": "dishwashers",
+          "count": 42,
+          "imageUrl": "https://omcan.com/file_thumb/53cad603-d24c-4a8a-b72b-9b6164f2cebb.webp"
+        },
+        {
+          "name": "Glass Polishers",
+          "slug": "glass-polishers",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/e88f7c1b-5c54-440c-8e07-e5cadcbbed82.jpg"
+        },
+        {
+          "name": "Glasswashers",
+          "slug": "glasswashers",
+          "count": 6,
+          "imageUrl": null
+        }
+      ]
+    },
+    {
+      "name": "Food Products & Ingredients",
+      "slug": "food-products-and-ingredients",
+      "count": 16,
+      "imageUrl": "https://omcan.com/file_thumb/8ecd2718-a16d-4282-b19f-313c0cb32691.jpg",
+      "subcategories": [
+        {
+          "name": "Curing Salts & Aromas",
+          "slug": "curing-salts-and-aromas",
+          "count": 16,
+          "imageUrl": "https://omcan.com/file_thumb/8ecd2718-a16d-4282-b19f-313c0cb32691.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Food Warmers & Accessories",
+      "slug": "food-warmers-and-accessories",
+      "count": 145,
+      "imageUrl": "https://omcan.com/file_thumb/35a573ff-a1fb-4be0-8155-827c02deb68e.jpg",
+      "subcategories": [
+        {
+          "name": "Bain Maries",
+          "slug": "bain-maries",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/d467aeb4-9f9b-425f-8f7e-125a6f8ee0b7.jpg"
+        },
+        {
+          "name": "Food Steamers",
+          "slug": "food-steamers",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/e33caeb2-e73e-42ba-b693-1f71d47cce42.webp"
+        },
+        {
+          "name": "Food Warmers",
+          "slug": "food-warmers",
+          "count": 56,
+          "imageUrl": "https://omcan.com/file_thumb/35a573ff-a1fb-4be0-8155-827c02deb68e.jpg"
+        },
+        {
+          "name": "Heated Display & Shelves",
+          "slug": "heated-display-and-shelves",
+          "count": 39,
+          "imageUrl": "https://omcan.com/file_thumb/89bf884f-a456-4e28-9260-654d29517cba.webp"
+        },
+        {
+          "name": "Heated Pass-Through Stations",
+          "slug": "heated-pass-through-stations",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/538405e3-f351-49c0-8537-9de139fa859c.webp"
+        },
+        {
+          "name": "Holding Cabinets",
+          "slug": "holding-cabinets",
+          "count": 1,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/02/Perfect-Hold-Cabinet.webp"
+        },
+        {
+          "name": "Hot Food Holding",
+          "slug": "hot-food-holding",
+          "count": 7,
+          "imageUrl": "https://www.unox.com/unox/media/contents/hot-preservation-system-XAEC-1011-EPR-electric.png"
+        },
+        {
+          "name": "Insulated Delivery Bags",
+          "slug": "insulated-delivery-bags",
+          "count": 6,
+          "imageUrl": "https://omcan.com/file_thumb/43f48f02-0de3-4633-86c2-66954d7ffc48.webp"
+        },
+        {
+          "name": "Insulated Food Carriers",
+          "slug": "insulated-food-carriers",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/01cb23a2-e948-4f0f-bc5a-c6b4d322f0a1.jpg"
+        },
+        {
+          "name": "Steam Tables & Hot Tables",
+          "slug": "steam-tables-and-hot-tables",
+          "count": 17,
+          "imageUrl": "https://omcan.com/file_thumb/2cca4503-d38c-42fe-8305-90bc0da0cf64.webp"
+        }
+      ]
+    },
+    {
+      "name": "Furniture",
+      "slug": "furniture",
+      "count": 88,
+      "imageUrl": "https://omcan.com/file_thumb/f653338b-5f30-4570-a161-f199031b1d14.webp",
+      "subcategories": [
+        {
+          "name": "Baby Changing Stations",
+          "slug": "baby-changing-stations",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/1624865d-ba58-4bb6-878f-401a97ec6a9f.jpg"
+        },
+        {
+          "name": "Chair Seats",
+          "slug": "chair-seats",
+          "count": 4,
+          "imageUrl": null
+        },
+        {
+          "name": "Chairs",
+          "slug": "chairs",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/1b8c9ed5-5251-4881-a88b-73ff8823801b.jpg"
+        },
+        {
+          "name": "Dining Tables & Tops",
+          "slug": "dining-tables-and-tops",
+          "count": 22,
+          "imageUrl": "https://omcan.com/file_thumb/b22695e2-f7c3-4e88-aa59-939cfa9bc843.jpg"
+        },
+        {
+          "name": "Folding Tables & Chairs",
+          "slug": "folding-tables-and-chairs",
+          "count": 17,
+          "imageUrl": "https://omcan.com/file_thumb/2bcfc269-bb6a-4d3e-a377-7780c87877b5.webp"
+        },
+        {
+          "name": "High Chairs",
+          "slug": "high-chairs",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/31328e32-0fd5-4f29-8e6c-f7e90164f2dc.jpg"
+        },
+        {
+          "name": "Lighting",
+          "slug": "lighting",
+          "count": 6,
+          "imageUrl": "https://omcan.com/file_thumb/e1a735dd-beac-485d-898b-22db7fe8e38e.jpg"
+        },
+        {
+          "name": "Patio Heaters",
+          "slug": "patio-heaters",
+          "count": 8,
+          "imageUrl": "https://omcan.com/file_thumb/8cba9a9d-4967-4b55-9b5c-0e24c77582e6.jpg"
+        },
+        {
+          "name": "Receiving Desks",
+          "slug": "receiving-desks",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/f653338b-5f30-4570-a161-f199031b1d14.webp"
+        },
+        {
+          "name": "Standing Desks",
+          "slug": "standing-desks",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/7ddf39c9-d035-4942-ac90-0c0e32df4abb.jpg"
+        },
+        {
+          "name": "Table Bases",
+          "slug": "table-bases",
+          "count": 13,
+          "imageUrl": "https://omcan.com/file_thumb/7f686b4e-469e-4d5f-94d7-2825b2f487ba.webp"
+        },
+        {
+          "name": "Table Parts & Accessories",
+          "slug": "table-parts-and-accessories",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/55b3fee9-34dc-4b50-8903-70d237019c76.jpg"
+        },
+        {
+          "name": "Tray Stands",
+          "slug": "tray-stands",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/235fbe3a-349f-4025-897c-67d0717bff79.webp"
+        }
+      ]
+    },
+    {
+      "name": "Ice Machines",
+      "slug": "ice-machines",
+      "count": 26,
+      "imageUrl": "https://omcan.com/file_thumb/6162f17c-491f-4eef-9d75-e56fe6a6b596.webp",
+      "subcategories": [
+        {
+          "name": "Ice Bins & Storage",
+          "slug": "ice-bins-and-storage",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/2612a892-fe98-4ab0-a115-47f2481ea500.jpg"
+        },
+        {
+          "name": "Ice Machines",
+          "slug": "ice-machines",
+          "count": 19,
+          "imageUrl": "https://omcan.com/file_thumb/6162f17c-491f-4eef-9d75-e56fe6a6b596.webp"
+        },
+        {
+          "name": "Ice Shavers & Crushers",
+          "slug": "ice-shavers-and-crushers",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/4a9a2817-a95d-478d-9259-2d8a580d92b1.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Packaging Equipment",
+      "slug": "packaging-equipment",
+      "count": 98,
+      "imageUrl": "https://omcan.com/file_thumb/c00dcd04-059f-40ee-bd9c-22969b38d66d.jpg",
+      "subcategories": [
+        {
+          "name": "Packaging Equipment & Supplies",
+          "slug": "packaging-equipment-and-supplies",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/ab2418c4-518e-49eb-97cb-8e9bc258460f.jpg"
+        },
+        {
+          "name": "Sealers",
+          "slug": "sealers",
+          "count": 18,
+          "imageUrl": "https://omcan.com/file_thumb/c00dcd04-059f-40ee-bd9c-22969b38d66d.jpg"
+        },
+        {
+          "name": "Tape & Wrap Dispensers",
+          "slug": "tape-and-wrap-dispensers",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/0633967f-04c9-412c-b43f-75d502133331.webp"
+        },
+        {
+          "name": "Vacuum Packaging Bags & Rolls",
+          "slug": "vacuum-packaging-bags-and-rolls",
+          "count": 39,
+          "imageUrl": "https://omcan.com/file_thumb/53275891-b4ef-4a3b-a2c9-56fc9285ee25.jpg"
+        },
+        {
+          "name": "Vacuum Packaging Machines",
+          "slug": "vacuum-packaging-machines",
+          "count": 31,
+          "imageUrl": "https://omcan.com/file_thumb/af50a84f-c27a-4cab-87da-82cfaf5de78a.jpg"
+        },
+        {
+          "name": "Wrapping Machines",
+          "slug": "wrapping-machines",
+          "count": 7,
+          "imageUrl": "https://omcan.com/file_thumb/07b99c8c-a579-42e8-8499-ec193033d37a.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Preparation Equipment",
+      "slug": "preparation-equipment",
+      "count": 875,
+      "imageUrl": "https://omcan.com/file_thumb/b8d22fb5-37cb-4c5a-ac5a-94736dbe08f0.jpg",
+      "subcategories": [
+        {
+          "name": "Band Saw Blades",
+          "slug": "band-saw-blades",
+          "count": 124,
+          "imageUrl": "https://omcan.com/file_thumb/86a6881a-ea2c-4d82-b76e-e4f35a4dad43.webp"
+        },
+        {
+          "name": "Blenders",
+          "slug": "blenders",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/128cc893-475f-427a-950a-51dc3ac11f1e.webp"
+        },
+        {
+          "name": "Breading Machines",
+          "slug": "breading-machines",
+          "count": 1,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/02/620-Motorized-Easy-Breader.webp"
+        },
+        {
+          "name": "Can Openers",
+          "slug": "can-openers",
+          "count": 7,
+          "imageUrl": "https://omcan.com/file_thumb/7cc6720f-1c5f-4665-9cc0-9efe8e045ca9.webp"
+        },
+        {
+          "name": "Cheese Cutters & Slicers",
+          "slug": "cheese-cutters-and-slicers",
+          "count": 11,
+          "imageUrl": "https://omcan.com/file_thumb/be17f3f8-55fa-4047-be2f-ed47b6cbdfd9.jpg"
+        },
+        {
+          "name": "Dough Preparation Equipment",
+          "slug": "dough-preparation-equipment",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/5a1a758d-1cc0-4832-8f20-0b840f3e7377.webp"
+        },
+        {
+          "name": "Food Dehydrators",
+          "slug": "food-dehydrators",
+          "count": 6,
+          "imageUrl": "https://omcan.com/file_thumb/8c7e180c-4f5c-416b-9c55-7f84fcbf01a2.jpg"
+        },
+        {
+          "name": "Food Processors",
+          "slug": "food-processors",
+          "count": 91,
+          "imageUrl": "https://omcan.com/file_thumb/504e8d24-d754-4c12-865b-21508fe215fe.jpg"
+        },
+        {
+          "name": "Fry Cutters & Wedgers",
+          "slug": "fry-cutters-and-wedgers",
+          "count": 1,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/03/Potato-Wedger-and-Vegetable-Slicer.webp"
+        },
+        {
+          "name": "General",
+          "slug": "general",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/150bf41a-b294-4c8b-9add-fd49a25bc424.webp"
+        },
+        {
+          "name": "Grain & Corn Mills",
+          "slug": "grain-and-corn-mills",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/c4bd93a4-6f4b-43b7-812d-6fce08a9cdde.webp"
+        },
+        {
+          "name": "Graters & Shredders",
+          "slug": "graters-and-shredders",
+          "count": 16,
+          "imageUrl": "https://omcan.com/file_thumb/3d81d06a-c362-49fd-90e4-9dc316c38770.webp"
+        },
+        {
+          "name": "Immersion Blenders",
+          "slug": "immersion-blenders",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/a8195444-51b8-40be-8f96-bf7e64450379.jpg"
+        },
+        {
+          "name": "Juicer Parts & Accessories",
+          "slug": "juicer-parts-and-accessories",
+          "count": 2,
+          "imageUrl": null
+        },
+        {
+          "name": "Juicers",
+          "slug": "juicers",
+          "count": 35,
+          "imageUrl": "https://omcan.com/file_thumb/a9d5c8aa-7d95-419e-833a-94c96ce51155.jpg"
+        },
+        {
+          "name": "Marinators & Tumblers",
+          "slug": "marinators-and-tumblers",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/cd6993d3-b045-4ed2-9601-eb5464e95bc0.jpg"
+        },
+        {
+          "name": "Meat & Bone Saws",
+          "slug": "meat-and-bone-saws",
+          "count": 20,
+          "imageUrl": "https://omcan.com/file_thumb/2058d151-38ab-4bb5-a6c1-8cfaf1ff2d63.jpg"
+        },
+        {
+          "name": "Meat Grinder Attachments",
+          "slug": "meat-grinder-attachments",
+          "count": 143,
+          "imageUrl": "https://omcan.com/file_thumb/f4ef0fe8-be12-4ba5-9cd5-1ba0d609af17.jpg"
+        },
+        {
+          "name": "Meat Grinders",
+          "slug": "meat-grinders",
+          "count": 44,
+          "imageUrl": "https://omcan.com/file_thumb/b8d22fb5-37cb-4c5a-ac5a-94736dbe08f0.jpg"
+        },
+        {
+          "name": "Meat Processing Accessories",
+          "slug": "meat-processing-accessories",
+          "count": 30,
+          "imageUrl": "https://omcan.com/file_thumb/f0c4477e-9f24-454c-a931-37b4df6fba59.jpg"
+        },
+        {
+          "name": "Mixer Attachments",
+          "slug": "mixer-attachments",
+          "count": 70,
+          "imageUrl": "https://omcan.com/file_thumb/cdfd6be1-d1d4-4ede-ac38-f5e768c37315.jpg"
+        },
+        {
+          "name": "Mixers",
+          "slug": "mixers",
+          "count": 14,
+          "imageUrl": "https://omcan.com/file_thumb/0fe7d893-62e3-466b-859c-511f14a29b00.jpg"
+        },
+        {
+          "name": "Peelers & Gadgets",
+          "slug": "peelers-and-gadgets",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/bd0a1dc4-792f-4b8d-a680-e2d6a0d82036.webp"
+        },
+        {
+          "name": "Potato Peelers",
+          "slug": "potato-peelers",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/a97e323a-0399-4a26-a8ed-d5446ad50f24.jpg"
+        },
+        {
+          "name": "Salad Spinners",
+          "slug": "salad-spinners",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/2d5d4daf-720f-4d7f-be0f-8fadfb508596.webp"
+        },
+        {
+          "name": "Sausage Stuffers",
+          "slug": "sausage-stuffers",
+          "count": 68,
+          "imageUrl": "https://omcan.com/file_thumb/8e667ff2-d119-4706-ba3f-b6b67df0aed6.jpg"
+        },
+        {
+          "name": "Scales",
+          "slug": "scales",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/7546a03a-5c10-44cb-9a38-85caf2feb9a5.webp"
+        },
+        {
+          "name": "Seafood Preparation Tools",
+          "slug": "seafood-preparation-tools",
+          "count": 6,
+          "imageUrl": "https://omcan.com/file_thumb/3caf94ee-4bfa-465c-8cce-76051e0739d5.webp"
+        },
+        {
+          "name": "Slicers",
+          "slug": "slicers",
+          "count": 104,
+          "imageUrl": "https://omcan.com/file_thumb/9f35fd93-d851-4745-bc50-565b74235155.webp"
+        },
+        {
+          "name": "Spiral Mixers",
+          "slug": "spiral-mixers",
+          "count": 28,
+          "imageUrl": "https://omcan.com/file_thumb/845f4158-8fdd-4b03-951b-32136af49999.webp"
+        },
+        {
+          "name": "Tomato Squeezers",
+          "slug": "tomato-squeezers",
+          "count": 13,
+          "imageUrl": "https://omcan.com/file_thumb/408f0921-f87e-4361-9845-6f0382ebeea8.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Refrigeration & Freezing",
+      "slug": "refrigeration-and-freezing",
+      "count": 503,
+      "imageUrl": "https://omcan.com/file_thumb/abbd4a30-a2bf-4e7b-9425-34974cde1431.jpg",
+      "subcategories": [
+        {
+          "name": "Back Bar & Bottle Coolers",
+          "slug": "back-bar-and-bottle-coolers",
+          "count": 28,
+          "imageUrl": "https://omcan.com/file_thumb/d4cdac05-e638-45da-8a9e-1682e9a24b73.webp"
+        },
+        {
+          "name": "Blast Chillers & Freezers",
+          "slug": "blast-chillers-and-freezers",
+          "count": 7,
+          "imageUrl": "https://omcan.com/file_thumb/9c304c07-afa8-40f6-b24e-7047a8c299e7.webp"
+        },
+        {
+          "name": "Chef Bases",
+          "slug": "chef-bases",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/634c8040-1a9f-4a7a-886e-c75e7dd31555.webp"
+        },
+        {
+          "name": "Chest Freezers",
+          "slug": "chest-freezers",
+          "count": 25,
+          "imageUrl": "https://omcan.com/file_thumb/01ca90d2-cf7b-4cfd-bc3b-cb5c5d7181e7.webp"
+        },
+        {
+          "name": "Coolers",
+          "slug": "coolers",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/abbd4a30-a2bf-4e7b-9425-34974cde1431.jpg"
+        },
+        {
+          "name": "Display Case Accessories",
+          "slug": "display-case-accessories",
+          "count": 50,
+          "imageUrl": "https://omcan.com/file_thumb/4b20e4bf-cceb-4f08-97f9-66922218b85d.webp"
+        },
+        {
+          "name": "Freezers",
+          "slug": "freezers",
+          "count": 18,
+          "imageUrl": "https://omcan.com/file_thumb/71eb3855-fbe8-4817-9485-eb05608ad7fc.webp"
+        },
+        {
+          "name": "Glass Chillers & Frosters",
+          "slug": "glass-chillers-and-frosters",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/de168564-9baa-4469-ba6d-3eecfb021382.jpg"
+        },
+        {
+          "name": "Ice Cream & Gelato Equipment",
+          "slug": "ice-cream-and-gelato-equipment",
+          "count": 22,
+          "imageUrl": "https://omcan.com/file_thumb/e40e05e8-ef53-4614-89a7-d8a332cb131c.webp"
+        },
+        {
+          "name": "Meat Curing Cabinets",
+          "slug": "meat-curing-cabinets",
+          "count": 42,
+          "imageUrl": "https://omcan.com/file_thumb/8f187d35-308d-4c55-b6d5-e8e752a7fa63.webp"
+        },
+        {
+          "name": "Reach-In Refrigeration",
+          "slug": "reach-in-refrigeration",
+          "count": 25,
+          "imageUrl": "https://omcan.com/file_thumb/51706c8e-4b78-428a-b4b5-0df5d698d9c4.webp"
+        },
+        {
+          "name": "Refrigerated Display Cases",
+          "slug": "refrigerated-display-cases",
+          "count": 122,
+          "imageUrl": "https://omcan.com/file_thumb/c9a6b95d-6bd2-414f-9831-ff4ce6399b3e.webp"
+        },
+        {
+          "name": "Refrigerated Prep Tables",
+          "slug": "refrigerated-prep-tables",
+          "count": 38,
+          "imageUrl": "https://omcan.com/file_thumb/3d2a0787-a2f1-457c-bf36-2c17e903b1fd.webp"
+        },
+        {
+          "name": "Refrigeration Accessories",
+          "slug": "refrigeration-accessories",
+          "count": 19,
+          "imageUrl": "https://omcan.com/file_thumb/98f25ac3-2423-4836-b312-50f110e0ce60.webp"
+        },
+        {
+          "name": "Refrigerators",
+          "slug": "refrigerators",
+          "count": 55,
+          "imageUrl": "https://omcan.com/file_thumb/0cf48695-dc3a-4cea-bcfc-a0bf1f7401a7.webp"
+        },
+        {
+          "name": "Salad Bars",
+          "slug": "salad-bars",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/e6669d40-3193-4af1-9267-ef377e9cf3a1.webp"
+        },
+        {
+          "name": "Undercounter Refrigeration",
+          "slug": "undercounter-refrigeration",
+          "count": 17,
+          "imageUrl": "https://omcan.com/file_thumb/39eb8e7f-1ed4-4b37-9642-9b43e6d21688.webp"
+        },
+        {
+          "name": "Wine Refrigeration",
+          "slug": "wine-refrigeration",
+          "count": 13,
+          "imageUrl": "https://omcan.com/file_thumb/ed4c31fb-b52f-454b-96e5-4494c1f9b53d.webp"
+        },
+        {
+          "name": "Worktop Refrigeration",
+          "slug": "worktop-refrigeration",
+          "count": 11,
+          "imageUrl": "https://omcan.com/file_thumb/f8ff520f-a53a-4f86-ad39-5f7dd4129b9f.webp"
+        }
+      ]
+    },
+    {
+      "name": "Smallwares",
+      "slug": "smallwares",
+      "count": 1450,
+      "imageUrl": "https://omcan.com/file_thumb/7486ac7b-e62f-471e-baf0-faf77a3c8279.webp",
+      "subcategories": [
+        {
+          "name": "Baking Tools",
+          "slug": "baking-tools",
+          "count": 10,
+          "imageUrl": "https://omcan.com/file_thumb/124a7920-115f-4f06-8361-3d330116218a.webp"
+        },
+        {
+          "name": "Bar Supplies",
+          "slug": "bar-supplies",
+          "count": 44,
+          "imageUrl": "https://omcan.com/file_thumb/6816d89e-ff07-43b4-b8d6-58051725f4ff.webp"
+        },
+        {
+          "name": "Batter Dispensers",
+          "slug": "batter-dispensers",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/5cf76ada-0aa8-4e04-94de-3520b384909e.webp"
+        },
+        {
+          "name": "Bottle Openers",
+          "slug": "bottle-openers",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/d5a9d695-e27b-48f7-8bcb-006226881333.webp"
+        },
+        {
+          "name": "Bowls",
+          "slug": "bowls",
+          "count": 1,
+          "imageUrl": null
+        },
+        {
+          "name": "Butcher Accessories",
+          "slug": "butcher-accessories",
+          "count": 91,
+          "imageUrl": "https://omcan.com/file_thumb/7486ac7b-e62f-471e-baf0-faf77a3c8279.webp"
+        },
+        {
+          "name": "Cake Stands & Covers",
+          "slug": "cake-stands-and-covers",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/9d35b1b1-d47d-4f1a-a88a-4ab3fbf8db54.webp"
+        },
+        {
+          "name": "Call Bells",
+          "slug": "call-bells",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/63405b41-1ea9-4cbd-87a8-88c974f8ab35.webp"
+        },
+        {
+          "name": "Carafes & Decanters",
+          "slug": "carafes-and-decanters",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/244e2baa-ba7e-4bb8-8951-8e3e4fb99ebf.webp"
+        },
+        {
+          "name": "Cereal & Dry Food Dispensers",
+          "slug": "cereal-and-dry-food-dispensers",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/8ed77ff7-e2b8-4d29-adc9-56ced2cbf1fe.webp"
+        },
+        {
+          "name": "Chafing Dishes & Buffetware",
+          "slug": "chafing-dishes-and-buffetware",
+          "count": 8,
+          "imageUrl": "https://omcan.com/file_thumb/eb3ad58e-84eb-4fa2-90c9-04417eb1f240.webp"
+        },
+        {
+          "name": "Check Spindles",
+          "slug": "check-spindles",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/6af808bd-5d9e-453d-a53c-26b4bea3f2ad.webp"
+        },
+        {
+          "name": "Chef Apparel & Aprons",
+          "slug": "chef-apparel-and-aprons",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/151c8e22-4263-4085-9ad1-7b19d532f6e2.jpg"
+        },
+        {
+          "name": "Condiment Dispensers",
+          "slug": "condiment-dispensers",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/3ea1eca3-9c1c-4514-82c5-5e50d77311c4.webp"
+        },
+        {
+          "name": "Condiment Service",
+          "slug": "condiment-service",
+          "count": 12,
+          "imageUrl": "https://omcan.com/file_thumb/f3b6047b-4729-4256-8565-e493f10c52a7.webp"
+        },
+        {
+          "name": "Cookware",
+          "slug": "cookware",
+          "count": 149,
+          "imageUrl": "https://omcan.com/file_thumb/35d8a2b6-3130-4242-a529-e7da43cdc1f7.webp"
+        },
+        {
+          "name": "Creamers",
+          "slug": "creamers",
+          "count": 6,
+          "imageUrl": "https://omcan.com/file_thumb/65ae3400-0a27-4523-b6a2-f6913f9c3876.webp"
+        },
+        {
+          "name": "Crowd Control & Queue Systems",
+          "slug": "crowd-control-and-queue-systems",
+          "count": 16,
+          "imageUrl": "https://omcan.com/file_thumb/28163f7f-ecc9-46ed-abb0-8c6c9a62d2c7.jpg"
+        },
+        {
+          "name": "Cutting Boards",
+          "slug": "cutting-boards",
+          "count": 52,
+          "imageUrl": "https://omcan.com/file_thumb/c0096462-a7ba-46f9-acf1-bd40e0313012.webp"
+        },
+        {
+          "name": "Deli Crocks",
+          "slug": "deli-crocks",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/5b643954-b860-43cc-8d96-c3287fafce11.webp"
+        },
+        {
+          "name": "Dinnerware & Serveware",
+          "slug": "dinnerware-and-serveware",
+          "count": 44,
+          "imageUrl": "https://omcan.com/file_thumb/204445ed-061a-486d-aa94-a266aceeedb7.jpg"
+        },
+        {
+          "name": "Display Baskets",
+          "slug": "display-baskets",
+          "count": 15,
+          "imageUrl": "https://omcan.com/file_thumb/9f07e113-00dd-4d40-868e-14dd8916c35c.webp"
+        },
+        {
+          "name": "Dredgers",
+          "slug": "dredgers",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/1b623a3d-4277-443f-a5cb-56e3334faf99.webp"
+        },
+        {
+          "name": "Flatware & Cutlery",
+          "slug": "flatware-and-cutlery",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/f9ddb3f9-37d9-479b-890e-9a998666875d.webp"
+        },
+        {
+          "name": "Food Pans",
+          "slug": "food-pans",
+          "count": 84,
+          "imageUrl": "https://omcan.com/file_thumb/9bc77083-2099-49f1-ac4f-5252312588a6.webp"
+        },
+        {
+          "name": "Fry Holders & Cones",
+          "slug": "fry-holders-and-cones",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/f6ef7db8-c694-49e7-9bda-f79aa3960781.webp"
+        },
+        {
+          "name": "Glassware & Drinkware",
+          "slug": "glassware-and-drinkware",
+          "count": 29,
+          "imageUrl": "https://omcan.com/file_thumb/1cddd096-4b04-4d91-8a5e-6f644322cf37.webp"
+        },
+        {
+          "name": "Ice Cream Scoops & Dishers",
+          "slug": "ice-cream-scoops-and-dishers",
+          "count": 26,
+          "imageUrl": "https://omcan.com/file_thumb/2e3779bc-3b32-4322-8c41-49d3faa60f8c.webp"
+        },
+        {
+          "name": "Kitchen Shears",
+          "slug": "kitchen-shears",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/b0e1baa2-d63e-4cca-b225-e3173be90154.jpg"
+        },
+        {
+          "name": "Kitchen Timers",
+          "slug": "kitchen-timers",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/19dc5299-8352-4b9f-8ddc-8df422a261c6.webp"
+        },
+        {
+          "name": "Kitchen Utensils",
+          "slug": "kitchen-utensils",
+          "count": 202,
+          "imageUrl": "https://omcan.com/file_thumb/f0a51fee-2799-4f71-8b6c-cbaefa020c84.webp"
+        },
+        {
+          "name": "Knife Accessories",
+          "slug": "knife-accessories",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/b355dd4c-88b7-499a-8635-744338a9b08a.jpg"
+        },
+        {
+          "name": "Knife Sharpeners",
+          "slug": "knife-sharpeners",
+          "count": 21,
+          "imageUrl": "https://omcan.com/file_thumb/099d9f4d-29cd-49b1-a7ad-6b075079fd2f.jpg"
+        },
+        {
+          "name": "Knives & Cutlery",
+          "slug": "knives-and-cutlery",
+          "count": 230,
+          "imageUrl": "https://omcan.com/file_thumb/d25a55f7-9c8d-47d4-8204-0a29df45d3e9.webp"
+        },
+        {
+          "name": "Labels & Tags",
+          "slug": "labels-and-tags",
+          "count": 16,
+          "imageUrl": "https://omcan.com/file_thumb/e7c2dcc7-9f4d-4358-a8c3-9bba850eea80.webp"
+        },
+        {
+          "name": "Measuring Tools",
+          "slug": "measuring-tools",
+          "count": 10,
+          "imageUrl": "https://omcan.com/file_thumb/bc2907e5-d2ea-4fe0-8b62-5676837963e7.webp"
+        },
+        {
+          "name": "Meat Trays",
+          "slug": "meat-trays",
+          "count": 8,
+          "imageUrl": "https://omcan.com/file_thumb/904d60e6-4221-4f5a-b963-9eee8a481ee6.webp"
+        },
+        {
+          "name": "Menu Covers & Holders",
+          "slug": "menu-covers-and-holders",
+          "count": 14,
+          "imageUrl": "https://omcan.com/file_thumb/a40c3dc0-c439-448f-9057-ec2ae01e2442.jpg"
+        },
+        {
+          "name": "Mixing Bowls",
+          "slug": "mixing-bowls",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/7fdb47e0-9f32-4607-b099-9ed053e325ac.webp"
+        },
+        {
+          "name": "Napkin Dispensers",
+          "slug": "napkin-dispensers",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/6a9db0ad-8502-458b-a1a0-40bf5e9d8651.jpg"
+        },
+        {
+          "name": "Order Rails",
+          "slug": "order-rails",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/dec185b2-28d9-4559-99b4-f81bfbf4f5dc.webp"
+        },
+        {
+          "name": "Oven Mitts & Holders",
+          "slug": "oven-mitts-and-holders",
+          "count": 19,
+          "imageUrl": "https://omcan.com/file_thumb/a277ae1f-47b5-46fa-a033-b822e4597865.webp"
+        },
+        {
+          "name": "Pans",
+          "slug": "pans",
+          "count": 17,
+          "imageUrl": "https://omcan.com/file_thumb/6758e646-0dc4-45c0-a8ff-73855932cb84.webp"
+        },
+        {
+          "name": "Pastry & Decorating Tools",
+          "slug": "pastry-and-decorating-tools",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/04dfa67a-05a9-419d-9ceb-9cd64e372fe3.webp"
+        },
+        {
+          "name": "Peelers & Gadgets",
+          "slug": "peelers-and-gadgets",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/6ca4ebe0-ec62-4a12-a854-48d1d19c06b2.jpg"
+        },
+        {
+          "name": "Pie Servers & Cutters",
+          "slug": "pie-servers-and-cutters",
+          "count": 15,
+          "imageUrl": "https://omcan.com/file_thumb/9168bcbb-4356-4519-b90e-aa4a5f3d396a.webp"
+        },
+        {
+          "name": "Pitchers",
+          "slug": "pitchers",
+          "count": 7,
+          "imageUrl": "https://omcan.com/file_thumb/e26b876a-6384-4a56-9ce9-cde363bade4b.webp"
+        },
+        {
+          "name": "Salt & Pepper Mills",
+          "slug": "salt-and-pepper-mills",
+          "count": 26,
+          "imageUrl": "https://omcan.com/file_thumb/47d587be-98d2-4886-8382-7d77037d49e0.webp"
+        },
+        {
+          "name": "Sauce Cups & Ramekins",
+          "slug": "sauce-cups-and-ramekins",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/a12d915c-2790-4b03-871e-93de95c85c96.webp"
+        },
+        {
+          "name": "Scoops",
+          "slug": "scoops",
+          "count": 16,
+          "imageUrl": "https://omcan.com/file_thumb/7d5b5c92-4223-44d4-b9ec-8a4d7a946584.webp"
+        },
+        {
+          "name": "Serving Trays",
+          "slug": "serving-trays",
+          "count": 31,
+          "imageUrl": "https://omcan.com/file_thumb/6c8e381d-f8cd-41de-9c71-a73201cadd08.webp"
+        },
+        {
+          "name": "Signage & Menu Boards",
+          "slug": "signage-and-menu-boards",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/6edf2183-0aaa-4db8-9e86-7b71c90198f5.jpg"
+        },
+        {
+          "name": "Squeeze Bottles",
+          "slug": "squeeze-bottles",
+          "count": 20,
+          "imageUrl": "https://omcan.com/file_thumb/b9fd5ec0-4545-4fea-9996-ee6e2d3579b3.webp"
+        },
+        {
+          "name": "Strainers & Colanders",
+          "slug": "strainers-and-colanders",
+          "count": 52,
+          "imageUrl": "https://omcan.com/file_thumb/46115f86-5922-4b91-ae44-f8aded5cdd23.webp"
+        },
+        {
+          "name": "Thermometers",
+          "slug": "thermometers",
+          "count": 15,
+          "imageUrl": "https://omcan.com/file_thumb/b9b08fd4-62f2-4702-a0a8-e5f36006b322.webp"
+        },
+        {
+          "name": "Trays",
+          "slug": "trays",
+          "count": 49,
+          "imageUrl": "https://omcan.com/file_thumb/b845fa07-d109-437a-89e4-cacf91ce2ccd.webp"
+        },
+        {
+          "name": "Wine Buckets & Stands",
+          "slug": "wine-buckets-and-stands",
+          "count": 6,
+          "imageUrl": "https://omcan.com/file_thumb/1744fd2b-9e01-459a-ae22-22a51554a779.webp"
+        }
+      ]
+    },
+    {
+      "name": "Stainless Steel Work Tables",
+      "slug": "stainless-steel-work-tables",
+      "count": 323,
+      "imageUrl": "https://omcan.com/file_thumb/5b6a9cf7-c7c6-42db-a407-2b3bf86e8a7a.webp",
+      "subcategories": [
+        {
+          "name": "Casters & Table Hardware",
+          "slug": "casters-and-table-hardware",
+          "count": 9,
+          "imageUrl": "https://omcan.com/file_thumb/5b6a9cf7-c7c6-42db-a407-2b3bf86e8a7a.webp"
+        },
+        {
+          "name": "Equipment Stands",
+          "slug": "equipment-stands",
+          "count": 77,
+          "imageUrl": "https://omcan.com/file_thumb/59fa01eb-0ad4-45e7-b811-b43afa6f59f1.jpg"
+        },
+        {
+          "name": "Filler Tables",
+          "slug": "filler-tables",
+          "count": 4,
+          "imageUrl": "https://omcan.com/file_thumb/896258ae-980b-4d62-a14c-b92cd8c43137.webp"
+        },
+        {
+          "name": "Prep Stations & Tables",
+          "slug": "prep-stations-and-tables",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/7f88d443-e92a-4f5f-a084-845142adc3e7.jpg"
+        },
+        {
+          "name": "Table Parts & Accessories",
+          "slug": "table-parts-and-accessories",
+          "count": 5,
+          "imageUrl": "https://omcan.com/file_thumb/b00fad60-af3a-4930-9aab-e587b8eed64e.webp"
+        },
+        {
+          "name": "Table Undershelves",
+          "slug": "table-undershelves",
+          "count": 60,
+          "imageUrl": "https://omcan.com/file_thumb/fef0b857-4efb-4811-acc9-3aa3c9964949.jpg"
+        },
+        {
+          "name": "Work Tables",
+          "slug": "work-tables",
+          "count": 166,
+          "imageUrl": "https://omcan.com/file_thumb/b114e87d-bc40-42a7-b6e6-156431a29581.webp"
+        }
+      ]
+    },
+    {
+      "name": "Storage, Shelving & Cabinets",
+      "slug": "storage-shelving-and-cabinets",
+      "count": 543,
+      "imageUrl": "https://omcan.com/file_thumb/478518f5-be16-4be3-b91f-eaa3db9204f3.webp",
+      "subcategories": [
+        {
+          "name": "Bus Tubs & Dish Boxes",
+          "slug": "bus-tubs-and-dish-boxes",
+          "count": 16,
+          "imageUrl": "https://omcan.com/file_thumb/52bdc636-5b9b-402c-a6e4-085a84d7747f.jpg"
+        },
+        {
+          "name": "Cabinets",
+          "slug": "cabinets",
+          "count": 23,
+          "imageUrl": "https://omcan.com/file_thumb/f0f335d6-9572-4c64-848f-c0377131de11.jpg"
+        },
+        {
+          "name": "Can Storage Racks",
+          "slug": "can-storage-racks",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/ada719a5-2734-419b-afd4-12b3fad665e9.jpg"
+        },
+        {
+          "name": "Carts, Trucks & Dollies",
+          "slug": "carts-trucks-and-dollies",
+          "count": 31,
+          "imageUrl": "https://omcan.com/file_thumb/5b25b236-9735-4e8d-8b94-c8dd7a4eea95.jpg"
+        },
+        {
+          "name": "Casters",
+          "slug": "casters",
+          "count": 12,
+          "imageUrl": "https://omcan.com/file_thumb/59e264c5-d527-4f38-898e-5c834e3c43e1.jpg"
+        },
+        {
+          "name": "Dish Caddies",
+          "slug": "dish-caddies",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/d139b8be-eaa3-4cbe-9c7f-de3e91fc9400.jpg"
+        },
+        {
+          "name": "Dunnage Racks",
+          "slug": "dunnage-racks",
+          "count": 3,
+          "imageUrl": "https://omcan.com/file_thumb/9f2124b6-1328-4dda-aff5-6e3e50c0e9d1.jpg"
+        },
+        {
+          "name": "Ingredient Bins",
+          "slug": "ingredient-bins",
+          "count": 17,
+          "imageUrl": "https://omcan.com/file_thumb/75a2f61e-2199-4631-b329-6dc3d2dda204.webp"
+        },
+        {
+          "name": "Lockers",
+          "slug": "lockers",
+          "count": 11,
+          "imageUrl": "https://omcan.com/file_thumb/02017784-c685-4c8b-b9d2-ad8e6316b046.jpg"
+        },
+        {
+          "name": "Meat Lugs & Tote Boxes",
+          "slug": "meat-lugs-and-tote-boxes",
+          "count": 11,
+          "imageUrl": "https://omcan.com/file_thumb/478518f5-be16-4be3-b91f-eaa3db9204f3.webp"
+        },
+        {
+          "name": "Overshelves",
+          "slug": "overshelves",
+          "count": 13,
+          "imageUrl": "https://omcan.com/file_thumb/d431979c-f993-4880-93af-0c6ff03b4dca.webp"
+        },
+        {
+          "name": "Pallet Trucks",
+          "slug": "pallet-trucks",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/c6977275-7212-4ea4-9c7d-fcca7a60e0ec.jpg"
+        },
+        {
+          "name": "Pan & Bun Racks",
+          "slug": "pan-and-bun-racks",
+          "count": 24,
+          "imageUrl": "https://omcan.com/file_thumb/c68d2afc-180f-41d7-84a7-7fd14bf80b6e.jpg"
+        },
+        {
+          "name": "Shelving",
+          "slug": "shelving",
+          "count": 217,
+          "imageUrl": "https://omcan.com/file_thumb/d95b2499-4a71-4d4a-a4b8-79cec387bd53.jpg"
+        },
+        {
+          "name": "Shelving Posts",
+          "slug": "shelving-posts",
+          "count": 25,
+          "imageUrl": "https://omcan.com/file_thumb/2ec28d8b-9557-4afd-986b-78cf61a2a150.webp"
+        },
+        {
+          "name": "Shopping Baskets & Grocery Carts",
+          "slug": "shopping-baskets-and-grocery-carts",
+          "count": 13,
+          "imageUrl": "https://omcan.com/file_thumb/81b4c6b9-c7f5-4c07-ae49-1e5bef5ee2f1.jpg"
+        },
+        {
+          "name": "Step Ladders",
+          "slug": "step-ladders",
+          "count": 1,
+          "imageUrl": "https://omcan.com/file_thumb/988b8170-4d72-4199-863b-31038cc0018c.jpg"
+        },
+        {
+          "name": "Storage Containers",
+          "slug": "storage-containers",
+          "count": 122,
+          "imageUrl": "https://omcan.com/file_thumb/fbdda5c2-8796-4761-9c28-0d710fd61e09.webp"
+        }
+      ]
+    },
+    {
+      "name": "Ventilation",
+      "slug": "ventilation",
+      "count": 3,
+      "imageUrl": "https://omcan.com/file_thumb/6315f523-9d1d-469f-9e68-bfb7144f4b39.jpg",
+      "subcategories": [
+        {
+          "name": "Hoods & Ventilation Accessories",
+          "slug": "hoods-and-ventilation-accessories",
+          "count": 2,
+          "imageUrl": "https://omcan.com/file_thumb/6315f523-9d1d-469f-9e68-bfb7144f4b39.jpg"
+        },
+        {
+          "name": "Ventless Hoods",
+          "slug": "ventless-hoods",
+          "count": 1,
+          "imageUrl": "https://kendale.ca/wp-content/uploads/2024/03/VentlessHoodSystem23.webp"
+        }
+      ]
+    }
+  ],
+  "manufacturers": [
+    {
+      "name": "Alfa",
+      "slug": "alfa",
+      "count": 5,
+      "categories": [
+        "Bakery & Pizza Equipment"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/afcdb7ed-6f2a-4dbc-a967-ce360cb611d3.jpg"
+    },
+    {
+      "name": "Broaster",
+      "slug": "broaster",
+      "count": 19,
+      "categories": [
+        "Cooking Equipment",
+        "Food Warmers & Accessories",
+        "Preparation Equipment",
+        "Refrigeration & Freezing",
+        "Stainless Steel Work Tables",
+        "Ventilation"
+      ],
+      "sampleImageUrl": "https://kendale.ca/wp-content/uploads/2024/03/E-Series24.webp"
+    },
+    {
+      "name": "Bunn",
+      "slug": "bunn",
+      "count": 68,
+      "categories": [
+        "Coffee, Tea & Beverage"
+      ],
+      "sampleImageUrl": "https://res.cloudinary.com/bunn-assets/image/upload/c_scale,h_1200/v1/site-2/development/JPG/53100.0100_ICB_DV_WITH_NO_SERVER_1.jpg"
+    },
+    {
+      "name": "CMA Dishmachines",
+      "slug": "cma-dishmachines",
+      "count": 38,
+      "categories": [
+        "Dishwashing & Warewashing"
+      ],
+      "sampleImageUrl": null
+    },
+    {
+      "name": "Kromo",
+      "slug": "kromo",
+      "count": 4,
+      "categories": [
+        "Dishwashing & Warewashing"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/3f22f6b3-8ec8-4463-9c2a-435d676ce4a5.webp"
+    },
+    {
+      "name": "Manconi",
+      "slug": "manconi",
+      "count": 1,
+      "categories": [
+        "Preparation Equipment"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/6a156ac8-b97a-4191-9e44-f499196ebe26.jpg"
+    },
+    {
+      "name": "Meadow Creek",
+      "slug": "meadow-creek",
+      "count": 43,
+      "categories": [
+        "Commercial Sinks & Accessories",
+        "Cooking Equipment"
+      ],
+      "sampleImageUrl": "https://kendale.ca/wp-content/uploads/2024/03/BX25-Box-Smoker-Cabinet.webp"
+    },
+    {
+      "name": "Musso",
+      "slug": "musso",
+      "count": 2,
+      "categories": [
+        "Refrigeration & Freezing"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/15729e3a-21b4-45c8-ae0d-9ca283ae62de.webp"
+    },
+    {
+      "name": "Nilfisk",
+      "slug": "nilfisk",
+      "count": 109,
+      "categories": [
+        "Cleaning Products"
+      ],
+      "sampleImageUrl": "https://www.nilfisk.com/product-images-1025/Dryft-right-ps-Original-JLHPHLF.webp"
+    },
+    {
+      "name": "Omas",
+      "slug": "omas",
+      "count": 22,
+      "categories": [
+        "Preparation Equipment",
+        "Stainless Steel Work Tables"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/8e0123ce-a11c-42c3-82ff-89ec81d0c8f9.webp"
+    },
+    {
+      "name": "Omcan",
+      "slug": "omcan",
+      "count": 5049,
+      "categories": [
+        "Bakery & Pizza Equipment",
+        "Cleaning Products",
+        "Coffee, Tea & Beverage",
+        "Commercial Sinks & Accessories",
+        "Cooking Equipment",
+        "Dishwashing & Warewashing",
+        "Food Products & Ingredients",
+        "Food Warmers & Accessories",
+        "Furniture",
+        "Ice Machines",
+        "Packaging Equipment",
+        "Preparation Equipment",
+        "Refrigeration & Freezing",
+        "Smallwares",
+        "Stainless Steel Work Tables",
+        "Storage, Shelving & Cabinets",
+        "Ventilation"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/451b5efe-04ca-4ad1-80bb-893cfd26c690.jpg"
+    },
+    {
+      "name": "Pacojet",
+      "slug": "pacojet",
+      "count": 18,
+      "categories": [
+        "Preparation Equipment"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/8854ac9e-d8c1-47a9-bd2c-d81ceaae4504.webp"
+    },
+    {
+      "name": "Potis",
+      "slug": "potis",
+      "count": 29,
+      "categories": [
+        "Cooking Equipment"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/b3298fa2-8757-4869-bb66-40c3808890b4.jpg"
+    },
+    {
+      "name": "Santos",
+      "slug": "santos",
+      "count": 25,
+      "categories": [
+        "Bakery & Pizza Equipment",
+        "Coffee, Tea & Beverage",
+        "Cooking Equipment",
+        "Ice Machines",
+        "Preparation Equipment"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/749b02e8-b23e-4f31-b2dd-e24216dd67ad.webp"
+    },
+    {
+      "name": "Southern Pride",
+      "slug": "southern-pride",
+      "count": 12,
+      "categories": [
+        "Cooking Equipment"
+      ],
+      "sampleImageUrl": "https://kendale.ca/wp-content/uploads/2024/02/MLR-850.webp"
+    },
+    {
+      "name": "Stagionello",
+      "slug": "stagionello",
+      "count": 41,
+      "categories": [
+        "Food Products & Ingredients",
+        "Refrigeration & Freezing",
+        "Storage, Shelving & Cabinets"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/8f187d35-308d-4c55-b6d5-e8e752a7fa63.webp"
+    },
+    {
+      "name": "Trento",
+      "slug": "trento",
+      "count": 223,
+      "categories": [
+        "Bakery & Pizza Equipment",
+        "Cooking Equipment",
+        "Packaging Equipment",
+        "Preparation Equipment",
+        "Refrigeration & Freezing",
+        "Smallwares",
+        "Storage, Shelving & Cabinets"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/8a2567b3-8ddb-47d2-9ef1-1def6c7c89f6.jpg"
+    },
+    {
+      "name": "Turbovac",
+      "slug": "turbovac",
+      "count": 17,
+      "categories": [
+        "Packaging Equipment"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/4ce98444-f8c4-417c-8972-1a01e08cf3fd.jpg"
+    },
+    {
+      "name": "Ugolini",
+      "slug": "ugolini",
+      "count": 14,
+      "categories": [
+        "Coffee, Tea & Beverage"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/9b8afcc3-f5ba-4e06-a795-ec29c7eea806.webp"
+    },
+    {
+      "name": "Unox",
+      "slug": "unox",
+      "count": 101,
+      "categories": [
+        "Bakery & Pizza Equipment",
+        "Cooking Equipment",
+        "Food Warmers & Accessories"
+      ],
+      "sampleImageUrl": "https://www.unox.com/unox/media/contents/commercial-combi-oven-XADA-06FS-GXLS-ET-gas.png"
+    },
+    {
+      "name": "Valoriani",
+      "slug": "valoriani",
+      "count": 23,
+      "categories": [
+        "Bakery & Pizza Equipment"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/8b783134-8510-432b-931e-1ce7a77d3adb.webp"
+    },
+    {
+      "name": "Zumoval",
+      "slug": "zumoval",
+      "count": 14,
+      "categories": [
+        "Preparation Equipment"
+      ],
+      "sampleImageUrl": "https://omcan.com/file_thumb/1f383a27-6410-478e-8990-373ce145b8b8.jpg"
+    }
+  ],
+  "featuredIds": [
+    "XADA-06FS-GXLS-ET",
+    "48137",
+    "MLR-850",
+    "ES24G",
+    "58002002",
+    "10830",
+    "40298",
+    "39494",
+    "47741",
+    "48513",
+    "59321",
+    "10109"
+  ]
+}
