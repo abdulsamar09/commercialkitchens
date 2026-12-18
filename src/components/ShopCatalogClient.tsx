@@ -24,6 +24,7 @@ interface ShopCatalogClientProps {
   title: string;
   subtitle?: string;
   breadcrumbs?: { label: string; href?: string }[];
+  subcategoriesBar?: { name: string; slug: string; count: number; href: string }[];
 }
 
 export function ShopCatalogClient({
@@ -35,6 +36,7 @@ export function ShopCatalogClient({
   title,
   subtitle,
   breadcrumbs = [],
+  subcategoriesBar = [],
 }: ShopCatalogClientProps) {
   const [data, setData] = useState<ProductQueryResult>(initialData);
   const [loading, setLoading] = useState(false);
@@ -536,6 +538,31 @@ export function ShopCatalogClient({
               Quote-first catalog &bull; Select items to request commercial pricing
             </div>
           </div>
+
+          {subcategoriesBar.length > 0 && (
+            <div className="mt-4 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Subcategories ({subcategoriesBar.length})
+                </span>
+              </div>
+              <div
+                className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0 [&::-webkit-scrollbar]:hidden"
+                style={{ scrollbarWidth: 'none' }}
+              >
+                {subcategoriesBar.map((sub) => (
+                  <Link
+                    key={sub.slug}
+                    href={sub.href}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700 hover:border-[#E76127] hover:bg-[#FFF3ED] hover:text-[#E76127] whitespace-nowrap transition-colors shrink-0"
+                  >
+                    <span>{sub.name}</span>
+                    <span className="text-[11px] text-slate-400 tabular-nums">({sub.count})</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

@@ -94,24 +94,24 @@ export function GoogleReviewsSection() {
   };
 
   return (
-    <section className="py-14 bg-[#F8F9FB] border-b border-slate-200">
+    <section className="py-8 sm:py-14 bg-[#F8F9FB] border-b border-slate-200">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-9">
+        <div className="text-center mb-4 sm:mb-9">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             What Our Customers Say
           </h2>
-          <p className="text-xs font-medium text-slate-500 mt-1.5">
+          <p className="text-xs font-medium text-slate-500 mt-1">
             Group Reviews (ReThink BioClean&reg; &mdash; Commercial Kitchens Store Group)
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-5 items-stretch">
+        <div className="flex flex-col lg:flex-row gap-3 sm:gap-5 items-stretch">
           {/* Left Google Rating Summary Block */}
           <a
             href={GOOGLE_REVIEWS_PROFILE.placeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="lg:w-[250px] shrink-0 py-6 px-4 flex flex-col items-center justify-center text-center gap-2 hover:opacity-90 transition-opacity"
+            className="lg:w-[250px] shrink-0 py-2 lg:py-6 px-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2 hover:opacity-90 transition-opacity"
           >
             <span className="text-2xl font-extrabold tracking-wide text-black uppercase">
               EXCELLENT

@@ -285,12 +285,12 @@ export function Footer({ categories, manufacturers }: FooterProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Business email"
-                className="flex-1 h-10 px-3.5 rounded bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#E76127]"
+                className="w-full sm:flex-1 h-11 px-3.5 rounded bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#E76127]"
               />
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="h-10 px-5 bg-[#E76127] hover:bg-[#CF4F19] disabled:opacity-60 text-white text-xs font-extrabold uppercase tracking-wider rounded transition-colors cursor-pointer shrink-0"
+                className="w-full sm:w-auto h-11 px-5 bg-[#E76127] hover:bg-[#CF4F19] disabled:opacity-60 text-white text-xs font-extrabold uppercase tracking-wider rounded transition-colors cursor-pointer shrink-0"
               >
                 {status === 'submitting' ? 'Sending...' : 'Subscribe'}
               </button>
