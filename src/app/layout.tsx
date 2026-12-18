@@ -6,13 +6,42 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { QuoteDrawer } from '@/components/QuoteDrawer';
 
+const SITE_BASE_URL =
+  process.env.SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'https://commercialkitchens.store');
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_BASE_URL),
   title: {
     default: 'Commercial Kitchens Store | Commercial Restaurant & Foodservice Equipment',
     template: '%s | Commercial Kitchens Store',
   },
   description:
-    'Commercial Kitchens Store — browse 5,800+ commercial restaurant and foodservice equipment items across 22 authorized manufacturers. Request custom quotes in CAD, up to 5-year financing, and CPS extended warranty options.',
+    'Shop commercial restaurant equipment, cooking, refrigeration, bakery, beverage & warewashing equipment across 22 authorized manufacturers. Request custom CAD quotes & up to 5-year financing.',
+  icons: {
+    icon: '/images/logo-commercial-kitchen.png',
+    shortcut: '/images/logo-commercial-kitchen.png',
+    apple: '/images/logo-commercial-kitchen.png',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_CA',
+    siteName: 'Commercial Kitchens Store',
+    title: 'Commercial Kitchens Store | Commercial Restaurant & Foodservice Equipment',
+    description:
+      'Shop commercial restaurant equipment, cooking, refrigeration, bakery, beverage & warewashing equipment across 22 authorized manufacturers.',
+    url: '/',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Commercial Kitchens Store | Commercial Restaurant & Foodservice Equipment',
+    description:
+      'Shop commercial restaurant equipment, cooking, refrigeration, bakery, beverage & warewashing equipment across 22 authorized manufacturers.',
+  },
 };
 
 export default function RootLayout({
