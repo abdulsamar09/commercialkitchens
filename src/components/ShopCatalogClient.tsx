@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Filter,
@@ -40,6 +40,16 @@ export function ShopCatalogClient({
 }: ShopCatalogClientProps) {
   const [data, setData] = useState<ProductQueryResult>(initialData);
   const [loading, setLoading] = useState(false);
+  const subcatTrackRef = useRef<HTMLDivElement>(null);
+
+  const scrollSubcats = (direction: 'prev' | 'next') => {
+    const el = subcatTrackRef.current;
+    if (!el) return;
+    el.scrollBy({
+      left: direction === 'next' ? 200 : -200,
+      behavior: 'smooth',
+    });
+  };
 
   // Filter states
   const [q, setQ] = useState(initialQuery);
@@ -546,20 +556,39 @@ export function ShopCatalogClient({
                   Subcategories ({subcategoriesBar.length})
                 </span>
               </div>
-              <div
-                className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0 [&::-webkit-scrollbar]:hidden"
-                style={{ scrollbarWidth: 'none' }}
-              >
-                {subcategoriesBar.map((sub) => (
-                  <Link
-                    key={sub.slug}
-                    href={sub.href}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700 hover:border-[#E76127] hover:bg-[#FFF3ED] hover:text-[#E76127] whitespace-nowrap transition-colors shrink-0"
-                  >
-                    <span>{sub.name}</span>
-                    <span className="text-[11px] text-slate-400 tabular-nums">({sub.count})</span>
-                  </Link>
-                ))}
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => scrollSubcats('prev')}
+                  aria-label="Scroll subcategories left"
+                  className="sm:hidden w-7 h-7 rounded-full bg-white border border-slate-200 shadow-2xs text-slate-700 hover:text-[#E76127] hover:border-[#E76127] flex items-center justify-center shrink-0 cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <div
+                  ref={subcatTrackRef}
+                  className="flex-1 min-w-0 flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible scroll-smooth pb-1 sm:pb-0 [&::-webkit-scrollbar]:hidden"
+                  style={{ scrollbarWidth: 'none' }}
+                >
+                  {subcategoriesBar.map((sub) => (
+                    <Link
+                      key={sub.slug}
+                      href={sub.href}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700 hover:border-[#E76127] hover:bg-[#FFF3ED] hover:text-[#E76127] whitespace-nowrap transition-colors shrink-0"
+                    >
+                      <span>{sub.name}</span>
+                      <span className="text-[11px] text-slate-400 tabular-nums">({sub.count})</span>
+                    </Link>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => scrollSubcats('next')}
+                  aria-label="Scroll subcategories right"
+                  className="sm:hidden w-7 h-7 rounded-full bg-white border border-slate-200 shadow-2xs text-slate-700 hover:text-[#E76127] hover:border-[#E76127] flex items-center justify-center shrink-0 cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
           )}
