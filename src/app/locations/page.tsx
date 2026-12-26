@@ -1,60 +1,98 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MapPin, Phone, Mail, Clock, ExternalLink, FileText } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ExternalLink, FileText, Droplets } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'Locations — Regina HQ, Edmonton, Winnipeg & Calgary',
+  title: 'Locations — Regina HQ, Saskatoon, Yorkton, Calgary, Edmonton & Winnipeg',
   description:
-    'Commercial Kitchens Store locations across Western Canada: Regina, Saskatchewan (Headquarters), Edmonton, Winnipeg, and Calgary.',
+    'Commercial Kitchens Store locations across Western Canada: Regina (Headquarters & Main Showroom), Saskatoon, Yorkton, Calgary, Edmonton, and Winnipeg.',
 };
 
-interface BranchLocation {
+interface LocationRecord {
   city: string;
-  province: string;
+  province?: string;
+  isHeadquarters?: boolean;
+  subtitleBadge?: string;
+  dishwasherRentalAvailable?: boolean;
   addressLines: string[];
   mapsQuery: string;
-  email: string;
+  email?: string;
   phoneDisplay: string;
   phoneHref: string;
   hours?: string;
 }
 
-const BRANCH_LOCATIONS: BranchLocation[] = [
+const LOCATIONS: LocationRecord[] = [
   {
-    city: 'Edmonton',
-    province: 'Alberta',
-    addressLines: ['Edmonton, AB'],
-    mapsQuery: 'Edmonton, AB',
+    city: 'Regina',
+    province: 'Saskatchewan',
+    isHeadquarters: true,
+    subtitleBadge: 'Headquarters & Main Showroom',
+    dishwasherRentalAvailable: true,
+    addressLines: ['617 Henderson Drive, Regina, SK S4N 5X1'],
+    mapsQuery: '617 Henderson Drive, Regina, SK S4N 5X1',
     email: SITE_CONFIG.contact.email,
-    phoneDisplay: SITE_CONFIG.contact.phoneDisplay,
-    phoneHref: SITE_CONFIG.contact.phoneHref,
-    hours: 'Monday – Friday: 8:00 AM – 4:00 PM',
+    phoneDisplay: '1-888-997-4679',
+    phoneHref: 'tel:+18889974679',
+    hours: 'Mon–Fri 7am–5pm, Sat 9am–4pm',
   },
   {
-    city: 'Winnipeg',
-    province: 'Manitoba',
-    addressLines: ['5 Penner Rd', 'Winnipeg, MB R5P 0E1'],
-    mapsQuery: '5 Penner Rd, Winnipeg, MB R5P 0E1',
-    email: SITE_CONFIG.contact.email,
-    phoneDisplay: SITE_CONFIG.contact.phoneDisplay,
-    phoneHref: SITE_CONFIG.contact.phoneHref,
+    city: 'Saskatoon',
+    province: 'Saskatchewan',
+    addressLines: ['Unit 11 – 830 59th Street E, Saskatoon, SK S7K 5Z6'],
+    mapsQuery: 'Unit 11 830 59th Street E, Saskatoon, SK S7K 5Z6',
+    email: 'roldan@rethinkbioclean.com',
+    phoneDisplay: '1-306-491-8079',
+    phoneHref: 'tel:+13064918079',
+    hours: 'Mon–Fri 8am–4pm',
+  },
+  {
+    city: 'Yorkton',
+    province: 'Saskatchewan',
+    dishwasherRentalAvailable: true,
+    addressLines: ['224 Smith Street East, Yorkton, SK'],
+    mapsQuery: '224 Smith Street East, Yorkton, SK',
+    email: 'yorkton@rethinkbioclean.com',
+    phoneDisplay: '1-306-783-0400',
+    phoneHref: 'tel:+13067830400',
+    hours: 'Mon–Fri 8:30am–5pm',
   },
   {
     city: 'Calgary',
     province: 'Alberta',
-    addressLines: ['Unit 135 – 8610 36th Street', 'Calgary, AB'],
-    mapsQuery: 'Unit 135 8610 36th Street, Calgary, AB',
-    email: SITE_CONFIG.contact.email,
-    phoneDisplay: SITE_CONFIG.contact.phoneDisplay,
-    phoneHref: SITE_CONFIG.contact.phoneHref,
-    hours: 'Monday – Friday: 8:00 AM – 4:00 PM',
+    addressLines: ['Unit 135 – 8610 36th Street SE, Calgary, AB'],
+    mapsQuery: 'Unit 135 8610 36th Street SE, Calgary, AB',
+    email: 'info.calgary@rethinkbioclean.com',
+    phoneDisplay: '1-403-816-1971',
+    phoneHref: 'tel:+14038161971',
+    hours: 'Mon–Fri 8am–4pm',
+  },
+  {
+    city: 'Edmonton',
+    province: 'Alberta',
+    addressLines: [],
+    mapsQuery: 'Edmonton, AB',
+    email: 'info.edmonton@rethinkbioclean.com',
+    phoneDisplay: '1-780-226-9750',
+    phoneHref: 'tel:+17802269750',
+    hours: 'Mon–Fri 8am–4pm',
+  },
+  {
+    city: 'Winnipeg',
+    province: 'Manitoba',
+    addressLines: ['5 Penner Rd'],
+    mapsQuery: '5 Penner Rd, Winnipeg, MB',
+    phoneDisplay: '1-204-346-2143',
+    phoneHref: 'tel:+12043462143',
   },
 ];
 
 export default function LocationsPage() {
+  const hq = LOCATIONS[0];
+  const branches = LOCATIONS.slice(1);
   const hqMapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    SITE_CONFIG.contact.address
+    hq.mapsQuery
   )}`;
 
   return (
@@ -68,21 +106,32 @@ export default function LocationsPage() {
             Commercial Kitchens Store Locations
           </h1>
           <p className="text-base text-slate-300 mt-2 max-w-2xl">
-            Headquartered in Regina, Saskatchewan with locations serving Edmonton, Winnipeg, and Calgary.
+            Headquartered in Regina, Saskatchewan with regional locations in Saskatoon, Yorkton, Calgary, Edmonton, and Winnipeg.
           </p>
         </div>
       </div>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-8">
-        {/* Headquarters Card */}
+        {/* 1. Regina — Headquarters & Main Showroom */}
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6 shadow-2xs">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-            <div>
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFF3ED] text-[#E76127] text-[11px] font-bold uppercase tracking-wider">
-                Headquarters
-              </span>
-              <h2 className="text-2xl font-extrabold text-slate-900 mt-1.5">
-                Regina, Saskatchewan
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFF3ED] text-[#E76127] text-[11px] font-bold uppercase tracking-wider">
+                  {hq.subtitleBadge}
+                </span>
+                {hq.dishwasherRentalAvailable && (
+                  <Link
+                    href="/dishwasher-rental"
+                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F0FAE8] border border-[#CBEB8E] text-[#2F6C09] text-[11px] font-bold hover:bg-[#E4F6D4] transition-colors"
+                  >
+                    <Droplets className="w-3 h-3" />
+                    Dishwasher Rental Program Available
+                  </Link>
+                )}
+              </div>
+              <h2 className="text-2xl font-extrabold text-slate-900">
+                {hq.city} — {hq.subtitleBadge}
               </h2>
             </div>
             <a
@@ -100,7 +149,11 @@ export default function LocationsPage() {
               <MapPin className="w-5 h-5 text-[#E76127] shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-slate-900">Address</p>
-                <p className="text-slate-600 mt-0.5">{SITE_CONFIG.contact.address}</p>
+                {hq.addressLines.map((line) => (
+                  <p key={line} className="text-slate-600 mt-0.5">
+                    {line}
+                  </p>
+                ))}
               </div>
             </li>
             <li className="flex items-start gap-3">
@@ -108,32 +161,42 @@ export default function LocationsPage() {
               <div>
                 <p className="font-bold text-slate-900">Phone</p>
                 <a
-                  href={SITE_CONFIG.contact.phoneHref}
-                  className="text-slate-700 hover:text-[#E76127] font-semibold mt-0.5 block"
+                  href={SITE_CONFIG.contact.secondaryPhoneHref}
+                  className="text-slate-700 hover:text-[#E76127] font-semibold mt-0.5 block tabular-nums"
                 >
-                  {SITE_CONFIG.contact.phoneDisplay}
+                  {SITE_CONFIG.contact.secondaryPhoneDisplay}
                 </a>
-              </div>
-            </li>
-            <li className="flex items-start gap-3">
-              <Mail className="w-5 h-5 text-[#6FC030] shrink-0 mt-0.5" />
-              <div>
-                <p className="font-bold text-slate-900">Email</p>
                 <a
-                  href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="text-slate-700 hover:text-[#E76127] font-semibold mt-0.5 block"
+                  href={hq.phoneHref}
+                  className="text-slate-700 hover:text-[#E76127] font-semibold mt-0.5 block tabular-nums"
                 >
-                  {SITE_CONFIG.contact.email}
+                  {hq.phoneDisplay}
                 </a>
               </div>
             </li>
-            <li className="flex items-start gap-3">
-              <Clock className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-bold text-slate-900">Store Hours</p>
-                <p className="text-slate-600 mt-0.5">Monday – Friday: 8:00 AM – 4:00 PM</p>
-              </div>
-            </li>
+            {hq.email && (
+              <li className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-[#6FC030] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-slate-900">Email</p>
+                  <a
+                    href={`mailto:${hq.email}`}
+                    className="text-slate-700 hover:text-[#E76127] font-semibold mt-0.5 block break-all"
+                  >
+                    {hq.email}
+                  </a>
+                </div>
+              </li>
+            )}
+            {hq.hours && (
+              <li className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-slate-900">Business Hours</p>
+                  <p className="text-slate-600 mt-0.5">{hq.hours}</p>
+                </div>
+              </li>
+            )}
           </ul>
 
           <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
@@ -153,13 +216,13 @@ export default function LocationsPage() {
           </div>
         </div>
 
-        {/* Regional Locations Grid: Edmonton, Winnipeg, Calgary */}
+        {/* 2–6. Regional Locations: Saskatoon, Yorkton, Calgary, Edmonton, Winnipeg */}
         <div>
           <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4">
             Regional Locations
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {BRANCH_LOCATIONS.map((branch) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {branches.map((branch) => {
               const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                 branch.mapsQuery
               )}`;
@@ -169,38 +232,53 @@ export default function LocationsPage() {
                   className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between shadow-2xs hover:border-[#E76127]/50 transition-colors"
                 >
                   <div className="space-y-4">
-                    <div className="border-b border-slate-100 pb-3">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#E76127]">
-                        {branch.province}
-                      </span>
-                      <h3 className="text-xl font-extrabold text-slate-900 mt-0.5">
+                    <div className="border-b border-slate-100 pb-3 space-y-1.5">
+                      {branch.province && (
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#E76127] block">
+                          {branch.province}
+                        </span>
+                      )}
+                      <h3 className="text-xl font-extrabold text-slate-900">
                         {branch.city}
                       </h3>
+                      {branch.dishwasherRentalAvailable && (
+                        <Link
+                          href="/dishwasher-rental"
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F0FAE8] border border-[#CBEB8E] text-[#2F6C09] text-[11px] font-bold hover:bg-[#E4F6D4] transition-colors"
+                        >
+                          <Droplets className="w-3 h-3" />
+                          Dishwasher Rental Program Available
+                        </Link>
+                      )}
                     </div>
 
                     <ul className="space-y-3 text-sm">
-                      <li className="flex items-start gap-2.5">
-                        <MapPin className="w-4 h-4 text-[#E76127] shrink-0 mt-0.5" />
-                        <div className="text-slate-700">
-                          {branch.addressLines.map((line) => (
-                            <p key={line}>{line}</p>
-                          ))}
-                        </div>
-                      </li>
-                      <li className="flex items-center gap-2.5">
-                        <Mail className="w-4 h-4 text-[#6FC030] shrink-0" />
-                        <a
-                          href={`mailto:${branch.email}`}
-                          className="text-slate-700 hover:text-[#E76127] font-medium break-all"
-                        >
-                          {branch.email}
-                        </a>
-                      </li>
+                      {branch.addressLines.length > 0 && (
+                        <li className="flex items-start gap-2.5">
+                          <MapPin className="w-4 h-4 text-[#E76127] shrink-0 mt-0.5" />
+                          <div className="text-slate-700">
+                            {branch.addressLines.map((line) => (
+                              <p key={line}>{line}</p>
+                            ))}
+                          </div>
+                        </li>
+                      )}
+                      {branch.email && (
+                        <li className="flex items-center gap-2.5">
+                          <Mail className="w-4 h-4 text-[#6FC030] shrink-0" />
+                          <a
+                            href={`mailto:${branch.email}`}
+                            className="text-slate-700 hover:text-[#E76127] font-medium break-all"
+                          >
+                            {branch.email}
+                          </a>
+                        </li>
+                      )}
                       <li className="flex items-center gap-2.5">
                         <Phone className="w-4 h-4 text-[#E76127] shrink-0" />
                         <a
                           href={branch.phoneHref}
-                          className="text-slate-900 hover:text-[#E76127] font-semibold"
+                          className="text-slate-900 hover:text-[#E76127] font-semibold tabular-nums"
                         >
                           {branch.phoneDisplay}
                         </a>
@@ -209,7 +287,7 @@ export default function LocationsPage() {
                         <li className="flex items-start gap-2.5">
                           <Clock className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                           <div>
-                            <p className="text-xs font-bold text-slate-900">Store Hours</p>
+                            <p className="text-xs font-bold text-slate-900">Business Hours</p>
                             <p className="text-xs text-slate-600 mt-0.5">{branch.hours}</p>
                           </div>
                         </li>

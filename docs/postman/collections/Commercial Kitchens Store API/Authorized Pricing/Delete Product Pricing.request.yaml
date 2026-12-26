@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/admin/pricing?productId={{productId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{apiKey}}
+queryParams:
+  productId: "{{productId}}"
+order: 3000

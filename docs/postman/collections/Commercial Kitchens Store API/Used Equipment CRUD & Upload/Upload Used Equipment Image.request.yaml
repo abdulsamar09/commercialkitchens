@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/used-equipment/upload"
+method: POST
+headers:
+  Authorization: Bearer {{apiKey}}
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - ""
+order: 1000

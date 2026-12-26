@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/admin/products"
+method: POST
+headers:
+  Authorization: Bearer {{apiKey}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "id": "PROD-TEST-001",
+      "title": "Commercial 30 Qt Planetary Mixer",
+      "manufacturer": "Omcan",
+      "model": "MX-30",
+      "category": "Preparation Equipment",
+      "subcategory": "Mixers",
+      "priceCad": 3499.00,
+      "description": "Heavy-duty 30 qt commercial planetary mixer."
+    }
+order: 2000

@@ -45,12 +45,18 @@ export default function ContactPage() {
               <Phone className="w-5 h-5 text-[#E76127] shrink-0 mt-0.5" />
               <div>
                 <a
+                  href={SITE_CONFIG.contact.secondaryPhoneHref}
+                  className="font-bold text-slate-900 hover:text-[#E76127] transition-colors block tabular-nums"
+                >
+                  {SITE_CONFIG.contact.secondaryPhoneDisplay}
+                </a>
+                <a
                   href={SITE_CONFIG.contact.phoneHref}
-                  className="font-bold text-slate-900 hover:text-[#E76127] transition-colors"
+                  className="font-bold text-slate-900 hover:text-[#E76127] transition-colors block tabular-nums mt-0.5"
                 >
                   {SITE_CONFIG.contact.phoneDisplay}
                 </a>
-                <p className="text-xs text-slate-500">{SITE_CONFIG.contact.phoneNote}</p>
+                <p className="text-xs text-slate-500 mt-0.5">{SITE_CONFIG.contact.phoneNote}</p>
               </div>
             </li>
             <li className="flex items-start gap-3">

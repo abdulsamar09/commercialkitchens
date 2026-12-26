@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { getCategoryBySlug, queryProducts } from '@/lib/catalog';
+import { notFound, redirect } from 'next/navigation';
+import { getCategoryBySlug, getRawCategoryBySlug, queryProducts } from '@/lib/catalog';
+import { getUsedEquipment } from '@/lib/managed-store';
+import { mapUsedEquipmentToProducts } from '@/lib/catalog';
 import { ShopCatalogClient } from '@/components/ShopCatalogClient';
 
 interface SubcategoryPageProps {
@@ -21,13 +23,24 @@ export async function generateMetadata({ params }: SubcategoryPageProps): Promis
 export default async function SubcategoryPage({ params }: SubcategoryPageProps) {
   const { slug, subcategory } = await params;
   const cat = getCategoryBySlug(slug);
-  const sub = cat?.subcategories.find((s) => s.slug === subcategory);
-  if (!cat || !sub) notFound();
+  if (!cat) notFound();
 
+  const sub = cat.subcategories.find((s) => s.slug === subcategory);
+  if (!sub) {
+    // If this subcategory had < 5 products and was merged into its parent category, redirect cleanly
+    const rawCat = getRawCategoryBySlug(slug);
+    if (rawCat?.subcategories.some((s) => s.slug === subcategory)) {
+      redirect(`/category/${cat.slug}`);
+    }
+    notFound();
+  }
+
+  const usedItems = mapUsedEquipmentToProducts(await getUsedEquipment());
   const initialData = queryProducts({
     category: cat.slug,
     subcategory: sub.slug,
     pageSize: 24,
+    usedItems,
   });
 
   return (

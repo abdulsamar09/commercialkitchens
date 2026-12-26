@@ -43,16 +43,13 @@ export default function WarrantyPage() {
 
             <div className="pt-4 border-t border-slate-200 space-y-3">
               <h3 className="text-base font-bold text-slate-900">
-                Client-Editable Coverage &amp; Eligibility Details
+                Coverage &amp; Eligibility Overview
               </h3>
-              <p className="text-xs text-slate-500">
-                Replace the placeholder points below with the exact CPS plan schedules, exclusions, and pricing once finalized with your CPS representative.
-              </p>
               <ul className="space-y-2.5 text-sm text-slate-700">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#6FC030] shrink-0 mt-1" />
                   <span>
-                    <strong>Qualifying Categories:</strong> [Client-Editable] Commercial cooking, refrigeration, warewashing, and qualifying foodservice machinery.
+                    <strong>Qualifying Categories:</strong> Commercial cooking, refrigeration, warewashing, and qualifying foodservice machinery (confirmed per unit and manufacturer).
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -64,7 +61,7 @@ export default function WarrantyPage() {
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#6FC030] shrink-0 mt-1" />
                   <span>
-                    <strong>Claim &amp; Service Terms:</strong> [Client-Editable] Specific parts, labor, deductibles, and service dispatch procedures follow the issued CPS warranty contract.
+                    <strong>Claim &amp; Service Terms:</strong> Parts, labor, deductibles, and service dispatch procedures follow the issued CPS warranty contract.
                   </span>
                 </li>
               </ul>

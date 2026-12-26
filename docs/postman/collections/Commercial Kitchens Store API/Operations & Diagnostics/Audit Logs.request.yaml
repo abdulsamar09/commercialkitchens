@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/admin/audit-logs?limit=50"
+method: GET
+headers:
+  Authorization: Bearer {{apiKey}}
+queryParams:
+  limit: "50"
+order: 1000

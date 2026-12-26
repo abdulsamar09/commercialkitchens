@@ -20,6 +20,11 @@ export interface Product {
   source: string | null;
   sourceUrl: string | null;
   isEquipment: boolean;
+  // Optional runtime fields (e.g. for active Used Equipment listings)
+  condition?: 'new' | 'used';
+  usedConditionLabel?: string;
+  location?: string;
+  href?: string;
 }
 
 export interface SubcategoryMeta {
@@ -60,6 +65,10 @@ export interface ProductQueryParams {
   category?: string; // slug or exact name
   subcategory?: string; // slug or exact name
   manufacturer?: string; // slug or comma-separated slugs
+  availability?: string; // 'in-stock' | 'special-order' (or comma-separated)
+  condition?: string; // 'new' | 'used' (or comma-separated)
+  fuelPower?: string; // 'electric' | 'gas' | 'manual' (or comma-separated)
+  voltage?: string; // e.g. '120V', '208V' (or comma-separated)
   hasPower?: boolean;
   hasBtu?: boolean;
   hasSize?: boolean;
@@ -72,6 +81,7 @@ export interface ProductQueryParams {
   page?: number;
   pageSize?: number;
   includeUncategorized?: boolean;
+  usedItems?: Product[];
 }
 
 export interface ProductQueryResult {
@@ -84,6 +94,20 @@ export interface ProductQueryResult {
     manufacturers: { name: string; slug: string; count: number }[];
     categories: { name: string; slug: string; count: number }[];
     subcategories: { name: string; slug: string; count: number }[];
+    availability: {
+      inStock: number;
+      specialOrder: number;
+    };
+    condition: {
+      new: number;
+      used: number;
+    };
+    fuelPower: {
+      electric: number;
+      gas: number;
+      manual: number;
+    };
+    voltages: { value: string; count: number }[];
     attributes: {
       hasPower: number;
       hasBtu: number;

@@ -13,17 +13,13 @@ export default function PrivacyPolicyPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <h1 className="text-3xl font-extrabold">Privacy Policy</h1>
           <p className="text-xs text-slate-400 mt-1">
-            Client-Editable Legal Document &bull; {SITE_CONFIG.legal.entityName}
+            {SITE_CONFIG.legal.entityName}
           </p>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 text-sm text-slate-700 leading-relaxed">
-          <p className="p-3 rounded bg-amber-50 border border-dashed border-amber-300 text-xs text-amber-900">
-            <strong>Draft Policy — Awaiting Client Legal Approval:</strong> This Privacy Policy applies to{' '}
-            <strong>Commercial Kitchens Store</strong> (<code>https://{SITE_CONFIG.domain}</code>). Review and approve with your legal counsel before production launch to confirm Canadian privacy compliance (PIPEDA), CRM data retention, and cookie disclosures.
-          </p>
           <section className="space-y-2">
             <h2 className="text-base font-extrabold text-slate-900">1. Information We Collect</h2>
             <p>

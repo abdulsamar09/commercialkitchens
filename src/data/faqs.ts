@@ -33,8 +33,7 @@ export const FAQS: FaqItem[] = [
     category: 'Financing',
     question: 'How does financing approval work?',
     answer:
-      '[Client-Editable Policy] Once you submit a financing inquiry, our team connects your request with our authorized financing partners for review. Approval decisions, rates, and repayment terms are determined directly by the financing provider based on credit and business qualifications.',
-    isEditablePlaceholder: true,
+      'Once you submit a financing inquiry, our team connects your request with commercial financing options for review. Approval decisions, rates, and repayment terms are determined directly by the financing provider based on credit and business qualifications.',
   },
   {
     id: 'warranty-cps',
@@ -48,15 +47,13 @@ export const FAQS: FaqItem[] = [
     category: 'Shipping & Returns',
     question: 'How are freight delivery, liftgate service, and lead times handled?',
     answer:
-      '[Client-Editable Policy] Delivery timelines, freight carrier scheduling, liftgate requirements, and shipping rates depend on item size, weight, manufacturer lead time, and delivery location. Specific freight terms are provided on your formal quote before order confirmation.',
-    isEditablePlaceholder: true,
+      'Delivery timelines, freight carrier scheduling, liftgate requirements, and shipping rates depend on item size, weight, manufacturer lead time, and delivery location. Specific freight terms are provided on your formal quote before order confirmation.',
   },
   {
     id: 'returns-policy',
     category: 'Shipping & Returns',
     question: 'What is your return and restocking policy?',
     answer:
-      '[Client-Editable Policy] Return eligibility, inspection windows, and any applicable manufacturer restocking fees vary by product and condition. Please confirm applicable return terms on your formal quotation prior to purchase.',
-    isEditablePlaceholder: true,
+      'Return eligibility, inspection windows, and any applicable manufacturer restocking fees vary by product and condition. Please confirm applicable return terms on your formal quotation prior to purchase.',
   },
 ];

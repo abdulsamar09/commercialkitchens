@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 5cbc381b-2aae-46c0-8d61-d6dae99b455d
+
+localResources:
+  collections:
+    - ../Commercial_Kitchens_Store.postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/Commercial Kitchens Store API: eb4a7005-f857-4e3e-9f4e-79d26e1eef95

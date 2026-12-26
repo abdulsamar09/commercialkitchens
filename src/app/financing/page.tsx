@@ -66,38 +66,12 @@ export default async function FinancingPage({ searchParams }: FinancingPageProps
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#6FC030] shrink-0 mt-1" />
-                <span>Our sales team coordinates your equipment quote with our authorized financing partners for review.</span>
+                <span>Our sales team coordinates your equipment quote with commercial financing options for review.</span>
               </li>
             </ul>
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-2">
               <ShieldAlert className="w-4 h-4 text-[#E76127] shrink-0 mt-0.5" />
               <span>{SITE_CONFIG.financing.disclaimer}</span>
-            </div>
-          </div>
-
-          {/* 3 Client-Configurable Financing Provider Slots (Zero invented names) */}
-          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <h3 className="text-base font-extrabold text-slate-900">
-              Financing Partner Network (3 Provider Slots)
-            </h3>
-            <p className="text-xs text-slate-500">
-              Configured for the client&apos;s three financing partners. Update partner names, links, and routing details in <code className="bg-slate-100 px-1 rounded">src/config/site.ts</code> once confirmed.
-            </p>
-            <div className="space-y-2.5">
-              {SITE_CONFIG.financing.providers.map((provider) => (
-                <div
-                  key={provider.id}
-                  className="p-3 rounded-lg border border-dashed border-slate-300 bg-slate-50"
-                >
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-800">
-                    <span>{provider.slotLabel}</span>
-                    <span className="text-[11px] font-medium text-[#E76127]">
-                      Up to {provider.maxTermYears} Years
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 mt-1">{provider.name}</p>
-                </div>
-              ))}
             </div>
             <Link
               href="/shop"

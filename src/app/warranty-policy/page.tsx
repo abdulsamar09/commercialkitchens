@@ -16,17 +16,13 @@ export default function WarrantyPolicyPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <h1 className="text-3xl font-extrabold">Warranty Policy</h1>
           <p className="text-xs text-slate-400 mt-1">
-            Draft Legal Document — Awaiting Client Approval &bull; {SITE_CONFIG.brandName}
+            {SITE_CONFIG.brandName}
           </p>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 text-sm text-slate-700 leading-relaxed">
-          <p className="p-3 rounded bg-amber-50 border border-dashed border-amber-300 text-xs text-amber-900">
-            <strong>Draft Policy — Awaiting Client Approval:</strong> This Warranty Policy page is structured for{' '}
-            <strong>{SITE_CONFIG.brandName}</strong> (<code>{SITE_CONFIG.domain}</code>). Please confirm manufacturer warranty claim steps and CPS extended protection documentation before launch.
-          </p>
 
           <div className="p-4 rounded-lg bg-[#F0FAE8] border border-[#CBEB8E] flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-[#2F6C09] shrink-0 mt-0.5" />

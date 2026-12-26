@@ -10,12 +10,6 @@ export const metadata: Metadata = {
     'Learn about Commercial Kitchens Store — commercial kitchen equipment for restaurants, hotels, and banquet facilities across 22 authorized manufacturers.',
 };
 
-const STATS = [
-  { value: '1000+', label: 'Equipment Installed' },
-  { value: '300+', label: 'Satisfied Customers' },
-  { value: '500+', label: 'Products Delivered' },
-];
-
 const WHY_CHOOSE_POINTS = [
   'High-Quality Equipment',
   'Competitive Pricing',
@@ -44,51 +38,23 @@ export default function AboutPage() {
       </div>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-10">
-        {/* Section 1: Image + Story */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 lg:p-10 shadow-2xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-5">
-              <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xs">
-                <img
-                  src={encodeURI('/images/about us image.jpg')}
-                  alt="Commercial Kitchens Store — Commercial Kitchen Equipment"
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#E76127]">
-                Who We Are
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                About the{' '}
-                <span className="underline decoration-[#6FC030] decoration-4 underline-offset-4">
-                  Commercial Kitchens Store
-                </span>
-              </h2>
-              <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                At Commercial Kitchens Store, we specialize in providing high-quality commercial kitchen equipment for restaurants, hotels, and banquet facilities. Our mission is to support food businesses by delivering reliable, durable, and performance-driven solutions that help kitchens operate efficiently every day. From essential cooking appliances to complete kitchen setups, we ensure every product meets professional standards.
-              </p>
-              <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                With strong industry knowledge and a customer-focused approach, we understand the unique needs of modern kitchens. That&apos;s why we offer carefully selected equipment, competitive pricing, and dependable service to help businesses grow with confidence. Whether you&apos;re starting a new venture or upgrading your existing kitchen, Commercial Kitchens Store is your trusted partner in building a powerful and efficient workspace.
-              </p>
-            </div>
-          </div>
-
-          {/* Stats Row */}
-          <div className="mt-10 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-            {STATS.map((stat) => (
-              <div key={stat.label} className="py-2">
-                <p className="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">
-                  {stat.value}
-                </p>
-                <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-1">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
+        {/* Section 1: Story */}
+        <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 lg:p-10 shadow-2xs space-y-4">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#E76127]">
+            Who We Are
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            About the{' '}
+            <span className="underline decoration-[#6FC030] decoration-4 underline-offset-4">
+              Commercial Kitchens Store
+            </span>
+          </h2>
+          <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed max-w-4xl">
+            At Commercial Kitchens Store, we specialize in providing high-quality commercial kitchen equipment for restaurants, hotels, and banquet facilities. Our mission is to support food businesses by delivering reliable, durable, and performance-driven solutions that help kitchens operate efficiently every day. From essential cooking appliances to complete kitchen setups, we ensure every product meets professional standards.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed max-w-4xl">
+            With strong industry knowledge and a customer-focused approach, we understand the unique needs of modern kitchens. That&apos;s why we offer carefully selected equipment, competitive pricing, and dependable service to help businesses grow with confidence. Whether you&apos;re starting a new venture or upgrading your existing kitchen, Commercial Kitchens Store is your trusted partner in building a powerful and efficient workspace.
+          </p>
         </section>
 
         {/* Section 2: Why Choose Commercial Kitchens Store + Catalog Scope */}
@@ -154,7 +120,19 @@ export default function AboutPage() {
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#E76127] shrink-0" />
-                <a href={SITE_CONFIG.contact.phoneHref} className="font-semibold text-slate-800 hover:text-[#E76127]">
+                <a
+                  href={SITE_CONFIG.contact.secondaryPhoneHref}
+                  className="font-semibold text-slate-800 hover:text-[#E76127] tabular-nums"
+                >
+                  {SITE_CONFIG.contact.secondaryPhoneDisplay}
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-[#E76127] shrink-0" />
+                <a
+                  href={SITE_CONFIG.contact.phoneHref}
+                  className="font-semibold text-slate-800 hover:text-[#E76127] tabular-nums"
+                >
                   {SITE_CONFIG.contact.phoneDisplay}
                 </a>
               </p>

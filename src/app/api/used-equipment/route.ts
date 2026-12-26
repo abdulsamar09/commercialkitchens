@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { verifyAdminApiRequest } from '@/lib/api-auth';
+import { checkAdminRateLimit, recordAuditEvent } from '@/lib/api-security';
 import {
   getUsedEquipment,
   saveUsedEquipment,
@@ -23,7 +24,21 @@ const usedItemSchema = z.object({
   active: z.boolean().default(true),
 });
 
-export async function GET() {
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url);
+  const includeInactive = searchParams.get('includeInactive') === 'true';
+
+  if (includeInactive) {
+    const auth = verifyAdminApiRequest(req);
+    if (!auth.authorized) return auth.response!;
+    const items = await getUsedEquipment();
+    return NextResponse.json({
+      currency: 'CAD',
+      items,
+      total: items.length,
+    });
+  }
+
   const items = await getUsedEquipment();
   const activeItems = items.filter((item) => item.active);
   return NextResponse.json({
@@ -36,6 +51,8 @@ export async function GET() {
 export async function POST(req: Request) {
   const auth = verifyAdminApiRequest(req);
   if (!auth.authorized) return auth.response!;
+  const rate = checkAdminRateLimit(req, auth.keyId);
+  if (!rate.allowed) return rate.response!;
 
   const body = await req.json().catch(() => null);
   const parsed = usedItemSchema.safeParse(body);
@@ -72,6 +89,14 @@ export async function POST(req: Request) {
   const next = [...current.filter((i) => i.id !== id), record];
   await saveUsedEquipment(next);
 
+  await recordAuditEvent(req, {
+    action: existing ? 'UPSERT' : 'CREATE',
+    resource: 'used_equipment',
+    resourceId: id,
+    keyId: auth.keyId || 'unknown',
+    status: 201,
+  });
+
   return NextResponse.json({ item: record, currency: 'CAD', total: next.length }, { status: 201 });
 }
 
@@ -82,6 +107,8 @@ export async function PUT(req: Request) {
 export async function DELETE(req: Request) {
   const auth = verifyAdminApiRequest(req);
   if (!auth.authorized) return auth.response!;
+  const rate = checkAdminRateLimit(req, auth.keyId);
+  if (!rate.allowed) return rate.response!;
 
   const { searchParams } = new URL(req.url);
   const id = searchParams.get('id');
@@ -92,6 +119,14 @@ export async function DELETE(req: Request) {
   const current = await getUsedEquipment();
   const next = current.filter((i) => i.id !== id);
   await saveUsedEquipment(next);
+
+  await recordAuditEvent(req, {
+    action: 'DELETE',
+    resource: 'used_equipment',
+    resourceId: id,
+    keyId: auth.keyId || 'unknown',
+    status: 200,
+  });
 
   return NextResponse.json({ deletedId: id, total: next.length });
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getCategoryBySlug, queryProducts } from '@/lib/catalog';
+import { getCategoryBySlug, mapUsedEquipmentToProducts, queryProducts } from '@/lib/catalog';
+import { getUsedEquipment } from '@/lib/managed-store';
 import { ShopCatalogClient } from '@/components/ShopCatalogClient';
 
 interface CategoryPageProps {
@@ -22,7 +23,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const category = getCategoryBySlug(slug);
   if (!category) notFound();
 
-  const initialData = queryProducts({ category: category.slug, pageSize: 24 });
+  const usedItems = mapUsedEquipmentToProducts(await getUsedEquipment());
+  const initialData = queryProducts({ category: category.slug, pageSize: 24, usedItems });
 
   return (
     <ShopCatalogClient

@@ -16,12 +16,14 @@ interface ProductCardProps {
 export function ProductCard({ product, view = 'grid', compact = false }: ProductCardProps) {
   const { items, addItem } = useQuoteCart();
   const inQuoteList = items.some((i) => i.id === product.id);
+  const isUsed = product.condition === 'used';
+  const detailHref = product.href || `/product/${product.slug}`;
 
   const handleAddToQuote = () => {
     addItem({
       id: product.id,
       slug: product.slug,
-      title: product.title,
+      title: isUsed ? `[USED] ${product.title}` : product.title,
       manufacturer: product.manufacturer,
       model: product.model,
       itemNumber: product.itemNumber,
@@ -34,9 +36,14 @@ export function ProductCard({ product, view = 'grid', compact = false }: Product
     return (
       <article className="bg-white border border-slate-200 rounded-lg p-4 flex flex-col sm:flex-row gap-5 hover:border-slate-300 hover:shadow-sm transition-all">
         <Link
-          href={`/product/${product.slug}`}
-          className="w-full sm:w-48 h-44 shrink-0 bg-[#F2F4F7] rounded-md p-3 flex items-center justify-center overflow-hidden border border-slate-100"
+          href={detailHref}
+          className="relative w-full sm:w-48 h-44 shrink-0 bg-[#F2F4F7] rounded-md p-3 flex items-center justify-center overflow-hidden border border-slate-100"
         >
+          {isUsed && (
+            <span className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider">
+              {product.usedConditionLabel || 'Used'}
+            </span>
+          )}
           <ProductImage
             src={product.imageUrl}
             alt={`${product.manufacturer} ${product.title}`}
@@ -67,8 +74,8 @@ export function ProductCard({ product, view = 'grid', compact = false }: Product
               )}
             </div>
 
-            <Link href={`/product/${product.slug}`} className="group">
-              <h3 className="text-base font-bold text-slate-900 group-hover:text-[#E76127] transition-colors line-clamp-2">
+            <Link href={detailHref} className="group">
+              <h3 className="text-base font-bold text-slate-900 group-hover:text-[#E76127] transition-colors break-words">
                 {product.title}
               </h3>
             </Link>
@@ -90,7 +97,7 @@ export function ProductCard({ product, view = 'grid', compact = false }: Product
 
           <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-100">
             <div className="flex items-center gap-1.5 text-xs font-medium text-[#2F6C09]">
-              {product.isEquipment && (
+              {product.isEquipment && product.id !== '58002002' && (
                 <>
                   <ShieldCheck className="w-4 h-4 text-[#6FC030]" />
                   <span>CPS Extended Warranty &amp; Financing Inquiries Eligible</span>
@@ -100,10 +107,10 @@ export function ProductCard({ product, view = 'grid', compact = false }: Product
 
             <div className="flex items-center gap-2.5">
               <Link
-                href={`/product/${product.slug}`}
+                href={detailHref}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 hover:border-slate-400 transition-colors"
               >
-                View Details
+                {isUsed ? 'View Used Inventory' : 'View Details'}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <button
@@ -137,11 +144,16 @@ export function ProductCard({ product, view = 'grid', compact = false }: Product
   return (
     <article className="bg-white border border-slate-200 rounded-lg flex flex-col overflow-hidden hover:border-slate-300 hover:shadow-md transition-all min-w-0">
       <Link
-        href={`/product/${product.slug}`}
+        href={detailHref}
         className={`relative bg-white border-b border-slate-100 flex items-center justify-center overflow-hidden group ${
           compact ? 'h-24 sm:h-32 p-2 sm:p-3' : 'h-36 sm:h-52 p-2.5 sm:p-4'
         }`}
       >
+        {isUsed && (
+          <span className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider">
+            {product.usedConditionLabel || 'Used'}
+          </span>
+        )}
         <div className="w-full h-full flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.02]">
           <ProductImage
             src={product.imageUrl}
@@ -165,12 +177,12 @@ export function ProductCard({ product, view = 'grid', compact = false }: Product
           </Link>
         </div>
 
-        <Link href={`/product/${product.slug}`} className={`group ${compact ? 'mb-1.5 sm:mb-2' : 'mb-2.5'}`}>
+        <Link href={detailHref} className={`group ${compact ? 'mb-1.5 sm:mb-2' : 'mb-2.5'}`}>
           <h3
-            className={`font-bold text-slate-900 group-hover:text-[#E76127] transition-colors line-clamp-2 ${
+            className={`font-bold text-slate-900 group-hover:text-[#E76127] transition-colors break-words ${
               compact
-                ? 'text-[11px] sm:text-xs leading-snug min-h-[1.9rem] sm:min-h-[2rem]'
-                : 'text-xs sm:text-sm min-h-[2rem] sm:min-h-[2.5rem]'
+                ? 'text-[11px] sm:text-xs leading-snug'
+                : 'text-xs sm:text-sm leading-snug'
             }`}
           >
             {product.title}
@@ -184,12 +196,12 @@ export function ProductCard({ product, view = 'grid', compact = false }: Product
 
           <div className={`grid gap-1 sm:gap-1.5 mt-0.5 ${compact ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 sm:gap-2 sm:mt-1'}`}>
             <Link
-              href={`/product/${product.slug}`}
+              href={detailHref}
               className={`inline-flex items-center justify-center font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md hover:bg-slate-100 hover:border-slate-300 transition-colors text-center ${
                 compact ? 'px-1.5 py-1 text-[10px] sm:text-[11px]' : 'px-2 py-1.5 sm:px-2.5 sm:py-2 text-[11px] sm:text-xs'
               }`}
             >
-              View Details
+              {isUsed ? 'View Used' : 'View Details'}
             </Link>
             <button
               type="button"

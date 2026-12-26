@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/used-equipment/{{usedId}}"
+method: PATCH
+headers:
+  Authorization: Bearer {{apiKey}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "condition": "Used - Good",
+      "priceCad": 1750.00
+    }
+order: 3000

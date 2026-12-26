@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/products?q=fryer&fuelPower=electric&page=1&pageSize=24"
+method: GET
+queryParams:
+  q: fryer
+  fuelPower: electric
+  page: "1"
+  pageSize: "24"
+order: 1000

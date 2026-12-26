@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Droplets, FileText } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Droplets, FileText, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'Dishwasher Rental Program',
+  title: 'Dishwasher Rental Program — Regina & Yorkton',
   description:
-    'Learn about the Commercial Kitchens Store Dishwasher Rental Program for restaurants and commercial foodservice operations.',
+    'Learn about the Commercial Kitchens Store Dishwasher Rental Program, available in Regina and Yorkton only for restaurants and commercial foodservice operations.',
 };
 
 export default function DishwasherRentalPage() {
@@ -22,8 +22,12 @@ export default function DishwasherRentalPage() {
             Dishwasher Rental Program
           </h1>
           <p className="text-base text-slate-300 mt-2 max-w-2xl">
-            Dedicated commercial dishmachine rental options for restaurants, cafes, and foodservice operations. Contact our team for current availability, terms, and qualifying models.
+            Dedicated commercial dishmachine rental options for restaurants, cafes, and foodservice operations. Available in Regina and Yorkton only.
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#6FC030]/15 border border-[#6FC030]/40 text-[#9CE366] text-xs font-bold">
+            <MapPin className="w-3.5 h-3.5" />
+            <span>Program Availability: Regina &amp; Yorkton Only</span>
+          </div>
         </div>
       </div>
 
@@ -33,11 +37,18 @@ export default function DishwasherRentalPage() {
             Program Overview
           </h2>
           <p className="text-sm text-slate-700 leading-relaxed">
-            Commercial Kitchens Store offers a dedicated <strong>Dishwasher Rental Program</strong> for qualifying commercial kitchens. Please note that while general equipment rentals and third-party leasing programs are not offered on other equipment categories, our Dishwasher Rental Program remains available for warewashing operations.
+            Commercial Kitchens Store offers a dedicated <strong>Dishwasher Rental Program</strong> for qualifying commercial kitchens, available in <strong>Regina and Yorkton only</strong>. Please note that while general equipment rentals and third-party leasing programs are not offered on other equipment categories, our Dishwasher Rental Program remains available for warewashing operations in these two service areas.
           </p>
 
-          <div className="p-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-600 leading-relaxed">
-            <strong>Program Terms (Client-Editable):</strong> Specific monthly CAD rates, chemical/service package inclusions, installation requirements, and service regions for the Dishwasher Rental Program are confirmed directly by our sales team.
+          <div className="p-4 rounded-lg border border-[#CBEB8E] bg-[#F0FAE8] text-xs text-slate-800 leading-relaxed flex items-start gap-2.5">
+            <MapPin className="w-4 h-4 text-[#2F6C09] shrink-0 mt-0.5" />
+            <div>
+              <strong className="text-[#2F6C09]">Service Area Availability:</strong> The Dishwasher Rental Program is available exclusively through our <strong>Regina</strong> and <strong>Yorkton</strong> locations. It is not offered at Saskatoon, Calgary, Edmonton, or Winnipeg locations.
+            </div>
+          </div>
+
+          <div className="p-4 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-600 leading-relaxed">
+            <strong>Program Terms:</strong> Specific monthly CAD rates, chemical/service package inclusions, and installation requirements for the Dishwasher Rental Program are confirmed directly by our sales team.
           </div>
 
           <ul className="space-y-2.5 text-sm text-slate-700">
@@ -51,7 +62,7 @@ export default function DishwasherRentalPage() {
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-[#6FC030] shrink-0 mt-0.5" />
-              <span>Direct consultation from our Regina, Saskatchewan team ({SITE_CONFIG.contact.phoneDisplay})</span>
+              <span>Available exclusively in Regina and Yorkton ({SITE_CONFIG.contact.phoneDisplay})</span>
             </li>
           </ul>
         </div>

@@ -1,0 +1,7 @@
+$kind: collection
+description: Authenticated Product CRUD, Authorized Pricing, Used Equipment CRUD + Image Upload, Monday.com Diagnostics, and Public Catalog APIs.
+variables:
+  baseUrl: http://localhost:3000
+  apiKey: REPLACE_WITH_YOUR_API_KEY
+  productId: "13152"
+  usedId: used-sample-1

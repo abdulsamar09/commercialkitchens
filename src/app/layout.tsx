@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { getCategories, getManufacturers } from '@/lib/catalog';
 import { QuoteCartProvider } from '@/context/QuoteCartContext';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { QuoteDrawer } from '@/components/QuoteDrawer';
+import { SiteChrome } from '@/components/SiteChrome';
 
 const SITE_BASE_URL =
   process.env.SITE_URL ||
@@ -64,10 +62,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-[#F8F9FB] text-slate-900">
         <QuoteCartProvider>
-          <Header categories={categories} manufacturers={manufacturers} />
-          <main className="flex-1">{children}</main>
-          <Footer categories={categories} manufacturers={manufacturers} />
-          <QuoteDrawer />
+          <SiteChrome categories={categories} manufacturers={manufacturers}>
+            {children}
+          </SiteChrome>
         </QuoteCartProvider>
       </body>
     </html>

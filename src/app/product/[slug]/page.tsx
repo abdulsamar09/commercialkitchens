@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ShieldCheck, FileText, Info } from 'lucide-react';
-import { getProductBySlug, getRelatedProducts } from '@/lib/catalog';
-import { SITE_CONFIG } from '@/config/site';
+import { getProductBySlug, getRelatedProducts, isVisibleSubcategory } from '@/lib/catalog';
+import { getProductPricing } from '@/lib/managed-store';
+import { formatCAD, SITE_CONFIG } from '@/config/site';
 import { ProductImage } from '@/components/ProductImage';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
@@ -31,6 +32,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   if (!product) notFound();
 
   const related = getRelatedProducts(product, 4);
+  const showAdminPrices = process.env.CKS_SHOW_ADMIN_PRICES === 'true';
+  const adminPriceRecord = showAdminPrices
+    ? (await getProductPricing()).find((p) => p.productId === product.id) || null
+    : null;
 
   const specRows: { label: string; value: string }[] = [
     { label: 'Manufacturer', value: product.manufacturer },
@@ -81,13 +86,17 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <Link href={`/category/${product.categorySlug}`} className="hover:text-[#E76127]">
                 {product.category}
               </Link>
-              <span>/</span>
-              <Link
-                href={`/category/${product.categorySlug}/${product.subcategorySlug}`}
-                className="hover:text-[#E76127]"
-              >
-                {product.subcategory}
-              </Link>
+              {isVisibleSubcategory(product.categorySlug, product.subcategorySlug) && (
+                <>
+                  <span>/</span>
+                  <Link
+                    href={`/category/${product.categorySlug}/${product.subcategorySlug}`}
+                    className="hover:text-[#E76127]"
+                  >
+                    {product.subcategory}
+                  </Link>
+                </>
+              )}
             </>
           )}
           <span>/</span>
@@ -158,6 +167,23 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               {product.description}
             </div>
 
+            {/* Optional Local-Test Admin CAD Price (only active when CKS_SHOW_ADMIN_PRICES=true) */}
+            {adminPriceRecord && (
+              <div className="p-4 rounded-lg bg-[#F0FAE8] border border-[#CBEB8E] flex items-center justify-between gap-3">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#2F6C09] block">
+                    Authorized CAD Price
+                  </span>
+                  <p className="text-2xl font-extrabold text-slate-900 tabular-nums mt-0.5">
+                    {formatCAD(adminPriceRecord.priceCad)} <span className="text-sm font-bold text-slate-600">CAD</span>
+                  </p>
+                </div>
+                {adminPriceRecord.notes && (
+                  <span className="text-xs text-slate-600">{adminPriceRecord.notes}</span>
+                )}
+              </div>
+            )}
+
             {/* Quote-First Pricing Notice */}
             <div className="p-3.5 rounded-lg bg-[#FFF3ED] border border-[#F5C5AE] flex items-start gap-2.5 text-xs text-slate-800">
               <Info className="w-4 h-4 text-[#E76127] shrink-0 mt-0.5" />
@@ -170,7 +196,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <ProductDetailActions product={product} />
 
             {/* Extended Warranty Availability */}
-            {product.isEquipment && (
+            {product.isEquipment && product.id !== '58002002' ? (
               <div className="p-4 rounded-lg bg-[#F0FAE8] border border-[#CBEB8E] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start gap-2.5">
                   <ShieldCheck className="w-5 h-5 text-[#2F6C09] shrink-0 mt-0.5" />
@@ -190,7 +216,21 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   Warranty Info →
                 </Link>
               </div>
-            )}
+            ) : product.id === '58002002' ? (
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start gap-2.5">
+                  <Info className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-xs font-bold text-slate-800">
+                      Financing &amp; Extended Warranty Eligibility
+                    </p>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      Financing and CPS extended warranty eligibility for this model are subject to confirmation by our sales team.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
 

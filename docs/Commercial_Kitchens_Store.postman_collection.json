@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Commercial Kitchens Store API",
+    "description": "Authenticated Product CRUD, Authorized Pricing, Used Equipment CRUD + Image Upload, Monday.com Diagnostics, and Public Catalog APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "apiKey", "value": "REPLACE_WITH_YOUR_API_KEY" },
+    { "key": "productId", "value": "13152" },
+    { "key": "usedId", "value": "used-sample-1" }
+  ],
+  "item": [
+    {
+      "name": "Public Catalog",
+      "item": [
+        {
+          "name": "Search & Filter Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?q=fryer&fuelPower=electric&page=1&pageSize=24"
+          }
+        },
+        {
+          "name": "List Active Used Equipment",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/used-equipment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Products CRUD",
+      "item": [
+        {
+          "name": "List Products & Overrides",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "url": "{{baseUrl}}/api/admin/products?q=mixer&page=1&pageSize=10"
+          }
+        },
+        {
+          "name": "Create Managed Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"PROD-TEST-001\",\n  \"title\": \"Commercial 30 Qt Planetary Mixer\",\n  \"manufacturer\": \"Omcan\",\n  \"model\": \"MX-30\",\n  \"category\": \"Preparation Equipment\",\n  \"subcategory\": \"Mixers\",\n  \"priceCad\": 3499.00,\n  \"description\": \"Heavy-duty 30 qt commercial planetary mixer.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/products"
+          }
+        },
+        {
+          "name": "Get Single Product + Pricing",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "url": "{{baseUrl}}/api/admin/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Commercial 30 Qt Planetary Mixer (Updated)\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/products/PROD-TEST-001"
+          }
+        },
+        {
+          "name": "Delete Product Override",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "url": "{{baseUrl}}/api/admin/products/PROD-TEST-001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authorized Pricing",
+      "item": [
+        {
+          "name": "List All Authorized Pricing",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "url": "{{baseUrl}}/api/admin/pricing"
+          }
+        },
+        {
+          "name": "Set Product CAD Price",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"priceCad\": 1295.00,\n  \"notes\": \"Authorized CAD price\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/pricing"
+          }
+        },
+        {
+          "name": "Delete Product Pricing",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "url": "{{baseUrl}}/api/admin/pricing?productId={{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Used Equipment CRUD & Upload",
+      "item": [
+        {
+          "name": "Upload Used Equipment Image",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "" }]
+            },
+            "url": "{{baseUrl}}/api/used-equipment/upload"
+          }
+        },
+        {
+          "name": "Create Used Equipment Listing",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{usedId}}\",\n  \"title\": \"Refurbished Commercial Fryer\",\n  \"manufacturer\": \"Omcan\",\n  \"model\": \"FRY-40\",\n  \"category\": \"Cooking Equipment\",\n  \"condition\": \"Refurbished\",\n  \"priceCad\": 1850.00,\n  \"description\": \"Inspected 40 lb gas fryer ready for pickup.\",\n  \"location\": \"Regina, Saskatchewan\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/used-equipment"
+          }
+        },
+        {
+          "name": "Update Used Equipment Listing",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condition\": \"Used - Good\",\n  \"priceCad\": 1750.00\n}"
+            },
+            "url": "{{baseUrl}}/api/used-equipment/{{usedId}}"
+          }
+        },
+        {
+          "name": "Delete Used Equipment Listing",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "url": "{{baseUrl}}/api/used-equipment/{{usedId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hero Banners & Leads",
+      "item": [
+        {
+          "name": "List All Hero Banners (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "url": "{{baseUrl}}/api/hero-banners?includeInactive=true"
+          }
+        },
+        {
+          "name": "List Customer Leads (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "url": "{{baseUrl}}/api/admin/leads?page=1&pageSize=20"
+          }
+        },
+        {
+          "name": "Test Contact Form Submission",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Test Buyer\",\n  \"businessName\": \"Test Kitchen\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"306-555-0100\",\n  \"topic\": \"General\",\n  \"message\": \"Testing CRM lead delivery.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operations & Diagnostics",
+      "item": [
+        {
+          "name": "Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "url": "{{baseUrl}}/api/admin/audit-logs?limit=50"
+          }
+        },
+        {
+          "name": "Monday.com CRM Status",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{apiKey}}" }],
+            "url": "{{baseUrl}}/api/admin/monday-status"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { queryProducts } from '@/lib/catalog';
+import { mapUsedEquipmentToProducts, queryProducts } from '@/lib/catalog';
+import { getUsedEquipment } from '@/lib/managed-store';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -7,6 +8,10 @@ export async function GET(request: NextRequest) {
   const category = searchParams.get('category') || '';
   const subcategory = searchParams.get('subcategory') || '';
   const manufacturer = searchParams.get('manufacturer') || '';
+  const availability = searchParams.get('availability') || '';
+  const condition = searchParams.get('condition') || '';
+  const fuelPower = searchParams.get('fuelPower') || '';
+  const voltage = searchParams.get('voltage') || '';
   const hasPower = searchParams.get('hasPower') === 'true';
   const hasBtu = searchParams.get('hasBtu') === 'true';
   const hasSize = searchParams.get('hasSize') === 'true';
@@ -30,11 +35,17 @@ export async function GET(request: NextRequest) {
     ? (sortParam as 'relevance' | 'title-asc' | 'title-desc' | 'manufacturer-asc' | 'item-asc')
     : 'relevance';
 
+  const usedItems = mapUsedEquipmentToProducts(await getUsedEquipment());
+
   const result = queryProducts({
     q,
     category,
     subcategory,
     manufacturer,
+    availability,
+    condition,
+    fuelPower,
+    voltage,
     hasPower,
     hasBtu,
     hasSize,
@@ -46,6 +57,7 @@ export async function GET(request: NextRequest) {
     sort,
     page,
     pageSize,
+    usedItems,
   });
 
   return NextResponse.json(result);

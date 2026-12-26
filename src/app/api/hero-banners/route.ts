@@ -17,11 +17,25 @@ const bannerSchema = z.object({
   sortOrder: z.number().int().min(0).max(999).default(10),
 });
 
-export async function GET() {
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url);
+  const includeInactive = searchParams.get('includeInactive') === 'true';
+
+  if (includeInactive) {
+    const auth = verifyAdminApiRequest(req);
+    if (!auth.authorized) return auth.response!;
+    const banners = await getHeroBanners();
+    return NextResponse.json({
+      banners,
+      total: banners.length,
+    });
+  }
+
   const banners = await getHeroBanners();
+  const active = banners.filter((b) => b.active);
   return NextResponse.json({
-    banners: banners.filter((b) => b.active),
-    total: banners.filter((b) => b.active).length,
+    banners: active,
+    total: active.length,
   });
 }
 

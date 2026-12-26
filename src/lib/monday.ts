@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { getMondayConfig, type LeadSubmissionType } from '@/config/monday';
+import { getLeads, saveLeads, type LeadRecord } from '@/lib/managed-store';
 
 export interface LeadSubmissionPayload {
   type: LeadSubmissionType;
@@ -55,30 +56,25 @@ async function persistFallbackSubmission(record: Record<string, unknown>) {
   }
 }
 
-export async function forwardLeadToMonday(payload: LeadSubmissionPayload): Promise<LeadForwardResult> {
-  const submissionId = `SUB-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
-  const submittedAt = new Date().toISOString();
+async function upsertLeadRecord(record: LeadRecord): Promise<void> {
+  try {
+    const existing = await getLeads();
+    const next = [record, ...existing.filter((l) => l.submissionId !== record.submissionId)];
+    await saveLeads(next);
+  } catch {
+    // Do not fail customer submission if secondary lead store write errors
+  }
+}
+
+async function sendToMondayBoard(
+  payload: LeadSubmissionPayload,
+  submittedAt: string
+): Promise<{ ok: true; mondayItemId: string } | { ok: false; crmStatus: 'queued_pending_credentials' | 'queued_after_error'; error?: string }> {
   const config = getMondayConfig();
   const board = config.boards[payload.type];
 
-  const auditRecord = {
-    submissionId,
-    submittedAt,
-    ...payload,
-  };
-
-  // If Monday API token or target Board ID is not yet supplied, store safely locally
   if (!config.isConfigured || !board.boardId) {
-    await persistFallbackSubmission({
-      ...auditRecord,
-      crmStatus: 'queued_pending_credentials',
-    });
-    return {
-      submissionId,
-      crmStatus: 'queued_pending_credentials',
-      message:
-        'Your request has been recorded safely. Live Monday.com CRM syncing will activate once API credentials and board IDs are configured.',
-    };
+    return { ok: false, crmStatus: 'queued_pending_credentials' };
   }
 
   const itemName = `${payload.type.toUpperCase()} — ${payload.businessName || payload.fullName}`;
@@ -86,7 +82,7 @@ export async function forwardLeadToMonday(payload: LeadSubmissionPayload): Promi
     [board.columns.fullName]: payload.fullName,
     [board.columns.businessName]: payload.businessName || '',
     [board.columns.email]: { email: payload.email, text: payload.email },
-    [board.columns.phone]: { phone: payload.phone || '', countryShortName: 'US' },
+    [board.columns.phone]: { phone: payload.phone || '', countryShortName: 'CA' },
     [board.columns.inquiryType]: { label: payload.type },
     [board.columns.equipmentSummary]: { text: payload.equipmentSummary || '' },
     [board.columns.modelOrItem]: payload.modelOrItem || '',
@@ -128,24 +124,97 @@ export async function forwardLeadToMonday(payload: LeadSubmissionPayload): Promi
       );
     }
 
-    return {
-      submissionId,
-      crmStatus: 'synced_monday',
-      mondayItemId: String(data.data.create_item.id),
-      message: 'Your inquiry has been submitted to our sales team.',
-    };
+    return { ok: true, mondayItemId: String(data.data.create_item.id) };
   } catch (err) {
-    // Never lose a customer lead if CRM is temporarily unreachable
-    await persistFallbackSubmission({
-      ...auditRecord,
+    return {
+      ok: false,
       crmStatus: 'queued_after_error',
       error: err instanceof Error ? err.message : 'Unknown CRM error',
-    });
-    return {
-      submissionId,
-      crmStatus: 'queued_after_error',
-      message:
-        'Your inquiry was received and safely queued for our sales team.',
     };
   }
+}
+
+export async function forwardLeadToMonday(payload: LeadSubmissionPayload): Promise<LeadForwardResult> {
+  const submissionId = `SUB-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+  const submittedAt = new Date().toISOString();
+
+  const sendResult = await sendToMondayBoard(payload, submittedAt);
+
+  const leadRecord: LeadRecord = {
+    submissionId,
+    submittedAt,
+    type: payload.type,
+    fullName: payload.fullName,
+    businessName: payload.businessName,
+    email: payload.email,
+    phone: payload.phone,
+    equipmentSummary: payload.equipmentSummary,
+    modelOrItem: payload.modelOrItem,
+    budget: payload.budget,
+    message: payload.message,
+    sourcePage: payload.sourcePage,
+    crmStatus: sendResult.ok ? 'synced_monday' : sendResult.crmStatus,
+    mondayItemId: sendResult.ok ? sendResult.mondayItemId : undefined,
+    error: !sendResult.ok ? sendResult.error : undefined,
+    status: 'new',
+    updatedAt: submittedAt,
+  };
+
+  // Persist every lead (both live-synced and queued) so the Admin Dashboard tracks all inquiries
+  await upsertLeadRecord(leadRecord);
+
+  if (!sendResult.ok) {
+    await persistFallbackSubmission({
+      submissionId,
+      submittedAt,
+      ...payload,
+      crmStatus: sendResult.crmStatus,
+      ...(sendResult.error ? { error: sendResult.error } : {}),
+    });
+
+    return {
+      submissionId,
+      crmStatus: sendResult.crmStatus,
+      message:
+        sendResult.crmStatus === 'queued_pending_credentials'
+          ? 'Your request has been recorded safely. Live Monday.com CRM syncing will activate once API credentials and board IDs are configured.'
+          : 'Your inquiry was received and safely queued for our sales team.',
+    };
+  }
+
+  return {
+    submissionId,
+    crmStatus: 'synced_monday',
+    mondayItemId: sendResult.mondayItemId,
+    message: 'Your inquiry has been submitted to our sales team.',
+  };
+}
+
+export async function retryLeadToMonday(lead: LeadRecord): Promise<LeadRecord> {
+  const sendResult = await sendToMondayBoard(
+    {
+      type: lead.type,
+      fullName: lead.fullName,
+      businessName: lead.businessName,
+      email: lead.email,
+      phone: lead.phone,
+      equipmentSummary: lead.equipmentSummary,
+      modelOrItem: lead.modelOrItem,
+      budget: lead.budget,
+      message: lead.message,
+      sourcePage: lead.sourcePage,
+    },
+    lead.submittedAt
+  );
+
+  const updated: LeadRecord = {
+    ...lead,
+    crmStatus: sendResult.ok ? 'synced_monday' : sendResult.crmStatus,
+    mondayItemId: sendResult.ok ? sendResult.mondayItemId : lead.mondayItemId,
+    error: sendResult.ok ? undefined : sendResult.error,
+    updatedAt: new Date().toISOString(),
+  };
+
+  await upsertLeadRecord(updated);
+  return updated;
 }

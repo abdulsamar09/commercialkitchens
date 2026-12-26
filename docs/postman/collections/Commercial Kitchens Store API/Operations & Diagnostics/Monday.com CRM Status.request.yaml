@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/api/admin/monday-status"
+method: GET
+headers:
+  Authorization: Bearer {{apiKey}}
+order: 2000

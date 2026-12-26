@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getManufacturerBySlug, queryProducts } from '@/lib/catalog';
+import { getManufacturerBySlug, mapUsedEquipmentToProducts, queryProducts } from '@/lib/catalog';
+import { getUsedEquipment } from '@/lib/managed-store';
 import { ShopCatalogClient } from '@/components/ShopCatalogClient';
 
 interface BrandDetailPageProps {
@@ -22,7 +23,8 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
   const mfg = getManufacturerBySlug(slug);
   if (!mfg) notFound();
 
-  const initialData = queryProducts({ manufacturer: mfg.slug, pageSize: 24 });
+  const usedItems = mapUsedEquipmentToProducts(await getUsedEquipment());
+  const initialData = queryProducts({ manufacturer: mfg.slug, pageSize: 24, usedItems });
 
   return (
     <ShopCatalogClient

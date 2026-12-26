@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getCategories, getFeaturedProducts, getManufacturers } from '@/lib/catalog';
+import { HOMEPAGE_FEATURED_CATEGORY_ITEMS } from '@/config/site';
 import { GUIDES } from '@/data/guides';
 import { FAQS } from '@/data/faqs';
 import { ProductCard } from '@/components/ProductCard';
@@ -9,11 +10,17 @@ import { ShopCategoriesGrid } from '@/components/ShopCategoriesGrid';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { HeroSlider } from '@/components/HeroSlider';
 import { BrandLogo } from '@/components/BrandLogo';
-import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
 import { GuidesSection } from '@/components/GuidesSection';
+import { SITE_CONFIG } from '@/config/site';
 
 export default function HomePage() {
   const categories = getCategories();
+  const categoryMap = new Map(categories.map((c) => [c.slug, c]));
+  const featuredCategoryTiles = HOMEPAGE_FEATURED_CATEGORY_ITEMS.map((item) => ({
+    label: item.label,
+    slug: item.slug,
+    imageUrl: categoryMap.get(item.slug)?.imageUrl ?? null,
+  }));
   const manufacturers = getManufacturers();
   const featuredProducts = getFeaturedProducts(14);
 
@@ -29,7 +36,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 2: Shop by Categories (All 17 Approved Master Sheet Categories) */}
+      {/* Section 2: Featured Category Tiles (Max 8, per Dec 21 Menu Map) */}
       <section className="py-14 bg-white border-b border-slate-200">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -41,7 +48,7 @@ export default function HomePage() {
                 Shop by Categories
               </h2>
               <p className="text-sm text-slate-600 mt-1">
-                Browse all {categories.length} commercial equipment categories from our verified catalog.
+                Explore our featured commercial kitchen equipment departments.
               </p>
             </div>
             <Link
@@ -52,7 +59,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <ShopCategoriesGrid categories={categories} initialCount={8} />
+          <ShopCategoriesGrid categories={featuredCategoryTiles} />
         </div>
       </section>
 
@@ -125,13 +132,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 8: Verified ReThink BioClean® Google Reviews */}
-      <GoogleReviewsSection />
-
-      {/* Section 9: Helpful Guides and Resources (Mobile Slider / Desktop Grid) */}
+      {/* Section 7: Helpful Guides and Resources (Mobile Slider / Desktop Grid) */}
       <GuidesSection guides={GUIDES} />
 
-      {/* Section 10: FAQ */}
+      {/* Section 8: FAQ & Direct Sales Contact */}
       <section className="py-14 bg-[#F8F9FB]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
@@ -143,6 +147,16 @@ export default function HomePage() {
             </h2>
             <p className="text-sm text-slate-600 mt-1">
               Answers on requesting commercial quotes, financing inquiries, CPS extended warranty, and policies.
+            </p>
+            <p className="text-xs font-semibold text-slate-700 mt-2">
+              Talk to our team:{' '}
+              <a href={SITE_CONFIG.contact.secondaryPhoneHref} className="text-[#E76127] hover:underline tabular-nums">
+                {SITE_CONFIG.contact.secondaryPhoneDisplay}
+              </a>
+              {' '}&bull;{' '}
+              <a href={SITE_CONFIG.contact.phoneHref} className="text-[#E76127] hover:underline tabular-nums">
+                {SITE_CONFIG.contact.phoneDisplay}
+              </a>
             </p>
           </div>
           <FaqAccordion items={FAQS} />

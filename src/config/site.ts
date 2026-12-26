@@ -14,13 +14,16 @@ export const SITE_CONFIG = {
   logoPath: '/images/logo-commercial-kitchen.png',
   // Verified client contact details
   contact: {
-    phoneDisplay: '+1 888 997 4679',
+    phoneDisplay: '1-888-997-4679',
     phoneHref: 'tel:+18889974679',
     phoneNote: 'Toll-Free Sales & Equipment Support',
+    secondaryPhoneDisplay: '306-209-6203',
+    secondaryPhoneHref: 'tel:+13062096203',
     email: 'info@commercialkitchens.store',
     emailNote: 'Quotes, Financing & General Inquiries',
-    address: '617 Henderson Drive, Regina, Saskatchewan S4N 5X1',
-    hours: 'Mon–Fri: 8:00 AM – 6:00 PM (Local Time — Editable)',
+    address: '617 Henderson Drive, Regina, SK S4N 5X1',
+    hqLabel: '617 Henderson Drive, Regina, SK — Headquarters',
+    hours: 'Mon–Fri 7am–5pm, Sat 9am–4pm',
     isPlaceholder: false,
   },
   announcementBar: {
@@ -47,39 +50,12 @@ export const SITE_CONFIG = {
       'Request financing for qualifying equipment with available financing options of up to 5 years.',
     disclaimer:
       'Financing options of up to 5 years are available on qualifying equipment, subject to financing provider approval and terms.',
-    // Client maintains 3 financing partners; populate names & links once supplied by client
-    providers: [
-      {
-        id: 'provider-1',
-        slotLabel: 'Financing Partner 1',
-        name: 'Authorized Financing Partner — Details Pending Client Confirmation',
-        status: 'pending_client_details',
-        maxTermYears: 5,
-        notes: 'Configure partner name, application link, and routing details in src/config/site.ts.',
-      },
-      {
-        id: 'provider-2',
-        slotLabel: 'Financing Partner 2',
-        name: 'Authorized Financing Partner — Details Pending Client Confirmation',
-        status: 'pending_client_details',
-        maxTermYears: 5,
-        notes: 'Configure partner name, application link, and routing details in src/config/site.ts.',
-      },
-      {
-        id: 'provider-3',
-        slotLabel: 'Financing Partner 3',
-        name: 'Authorized Financing Partner — Details Pending Client Confirmation',
-        status: 'pending_client_details',
-        maxTermYears: 5,
-        notes: 'Configure partner name, application link, and routing details in src/config/site.ts.',
-      },
-    ] as FinancingProviderConfig[],
   },
   socialLinks: [
     // Add client-verified social profile URLs here when supplied
   ] as { label: string; href: string }[],
   legal: {
-    entityName: 'Commercial Kitchens Store (Legal Entity Name Pending Client Confirmation)',
+    entityName: 'Commercial Kitchens Store',
     copyrightYear: 2026,
   },
 };
@@ -94,14 +70,77 @@ export function formatCAD(amount: number): string {
 }
 
 export const PRIMARY_NAV_ITEMS = [
-  { label: 'Home', href: '/' },
-  { label: 'Shop All', href: '/shop' },
-  { label: 'Cooking Equipment', href: '/category/cooking-equipment', categorySlug: 'cooking-equipment' },
-  { label: 'Refrigeration & Freezing', href: '/category/refrigeration-and-freezing', categorySlug: 'refrigeration-and-freezing' },
-  { label: 'Preparation Equipment', href: '/category/preparation-equipment', categorySlug: 'preparation-equipment' },
-  { label: 'Bakery & Pizza Equipment', href: '/category/bakery-and-pizza-equipment', categorySlug: 'bakery-and-pizza-equipment' },
-  { label: 'Coffee, Tea & Beverage', href: '/category/coffee-tea-and-beverage', categorySlug: 'coffee-tea-and-beverage' },
-  { label: 'Dishwashing & Warewashing', href: '/category/dishwashing-and-warewashing', categorySlug: 'dishwashing-and-warewashing' },
-  { label: 'Smallwares', href: '/category/smallwares', categorySlug: 'smallwares' },
-  { label: 'Contact Us', href: '/contact' },
+  { label: 'Shop Equipment', href: '/shop', hasMega: true },
+  { label: 'Brands', href: '/brands' },
+  { label: 'Restaurants', href: '/restaurants' },
+  { label: 'Financing & Warranty', href: '/financing', hasDropdown: true },
+  { label: 'Used Equipment', href: '/used-equipment' },
+  { label: 'Locations', href: '/locations' },
+] as const;
+
+export interface MegaMenuGroup {
+  title: string;
+  items: { label: string; slug: string }[];
+}
+
+export const SHOP_EQUIPMENT_GROUPS: MegaMenuGroup[] = [
+  {
+    title: 'Cook & Bake',
+    items: [
+      { label: 'Cooking Equipment', slug: 'cooking-equipment' },
+      { label: 'Bakery & Pizza', slug: 'bakery-and-pizza-equipment' },
+      { label: 'Food Warmers & Holding', slug: 'food-warmers-and-accessories' },
+      { label: 'Ventilation', slug: 'ventilation' },
+    ],
+  },
+  {
+    title: 'Refrigeration',
+    items: [
+      { label: 'Refrigeration', slug: 'refrigeration-and-freezing' },
+      { label: 'Ice Machines', slug: 'ice-machines' },
+    ],
+  },
+  {
+    title: 'Preparation & Work Areas',
+    items: [
+      { label: 'Food Preparation', slug: 'preparation-equipment' },
+      { label: 'Smallwares', slug: 'smallwares' },
+      { label: 'Work Tables', slug: 'stainless-steel-work-tables' },
+      { label: 'Commercial Sinks', slug: 'commercial-sinks-and-accessories' },
+    ],
+  },
+  {
+    title: 'Beverage, Dishwashing & Cleaning',
+    items: [
+      { label: 'Coffee, Tea & Beverage', slug: 'coffee-tea-and-beverage' },
+      { label: 'Dishwashing & Warewashing', slug: 'dishwashing-and-warewashing' },
+      { label: 'Cleaning Products', slug: 'cleaning-products' },
+    ],
+  },
+  {
+    title: 'Storage, Furniture & Supplies',
+    items: [
+      { label: 'Storage & Transport', slug: 'storage-shelving-and-cabinets' },
+      { label: 'Furniture', slug: 'furniture' },
+      { label: 'Packaging', slug: 'packaging-equipment' },
+      { label: 'Food Products', slug: 'food-products-and-ingredients' },
+    ],
+  },
+];
+
+export const FINANCING_WARRANTY_LINKS = [
+  { label: 'Financing Request', href: '/financing' },
+  { label: 'CPS Extended Warranty', href: '/warranty' },
+  { label: 'Dishwasher Rental Program', href: '/dishwasher-rental' },
+] as const;
+
+export const HOMEPAGE_FEATURED_CATEGORY_ITEMS = [
+  { label: 'Smallwares', slug: 'smallwares' },
+  { label: 'Preparation', slug: 'preparation-equipment' },
+  { label: 'Bakery & Pizza', slug: 'bakery-and-pizza-equipment' },
+  { label: 'Cooking', slug: 'cooking-equipment' },
+  { label: 'Work Tables', slug: 'stainless-steel-work-tables' },
+  { label: 'Refrigeration', slug: 'refrigeration-and-freezing' },
+  { label: 'Storage', slug: 'storage-shelving-and-cabinets' },
+  { label: 'Coffee, Tea & Beverage', slug: 'coffee-tea-and-beverage' },
 ] as const;

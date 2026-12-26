@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/admin/products?q=mixer&page=1&pageSize=10"
+method: GET
+headers:
+  Authorization: Bearer {{apiKey}}
+queryParams:
+  q: mixer
+  page: "1"
+  pageSize: "10"
+order: 1000

@@ -15,17 +15,13 @@ export default function ShippingPolicyPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <h1 className="text-3xl font-extrabold">Shipping Policy</h1>
           <p className="text-xs text-slate-400 mt-1">
-            Draft Legal Document — Awaiting Client Approval &bull; {SITE_CONFIG.brandName}
+            {SITE_CONFIG.brandName}
           </p>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 text-sm text-slate-700 leading-relaxed">
-          <p className="p-3 rounded bg-amber-50 border border-dashed border-amber-300 text-xs text-amber-900">
-            <strong>Draft Policy — Awaiting Client Approval:</strong> This Shipping Policy page is structured for{' '}
-            <strong>{SITE_CONFIG.brandName}</strong> (<code>{SITE_CONFIG.domain}</code>). Please provide your finalized freight carriers, lead times, liftgate/inside-delivery rules, and local Regina pickup policies before launch.
-          </p>
 
           <section className="space-y-2">
             <h2 className="text-base font-extrabold text-slate-900">1. Commercial Freight &amp; Delivery Terms</h2>
@@ -37,14 +33,14 @@ export default function ShippingPolicyPage() {
           <section className="space-y-2">
             <h2 className="text-base font-extrabold text-slate-900">2. Liftgate, Dock &amp; Site Access</h2>
             <p>
-              [Client-Editable Section] Specify whether commercial dock access is required, how liftgate or inside delivery is quoted, and any advance appointment requirements for freight deliveries.
+              Commercial dock access, liftgate or inside delivery options, and advance appointment requirements for freight deliveries are confirmed on your written quotation.
             </p>
           </section>
 
           <section className="space-y-2">
             <h2 className="text-base font-extrabold text-slate-900">3. Receiving &amp; Freight Inspection</h2>
             <p>
-              [Client-Editable Section] Customers should inspect all commercial equipment shipments upon arrival and note any visible packaging or freight damage on the carrier&apos;s delivery receipt before signing.
+              Customers should inspect all commercial equipment shipments upon arrival and note any visible packaging or freight damage on the carrier&apos;s delivery receipt before signing.
             </p>
           </section>
 
