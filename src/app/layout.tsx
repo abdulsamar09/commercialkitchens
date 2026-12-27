@@ -47,8 +47,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const categories = getCategories();
-  const manufacturers = getManufacturers();
+  // Strip nested subcategory arrays from global layout payload to keep every page's RSC payload lightweight
+  const categories = getCategories().map((c) => ({
+    name: c.name,
+    slug: c.slug,
+    count: c.count,
+    imageUrl: null,
+    subcategories: [],
+  }));
+  const manufacturers = getManufacturers().map((m) => ({
+    name: m.name,
+    slug: m.slug,
+    count: m.count,
+    categories: [],
+    sampleImageUrl: null,
+  }));
 
   return (
     <html lang="en">

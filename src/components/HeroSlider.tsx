@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -82,29 +83,59 @@ export function HeroSlider() {
         className="flex transition-transform duration-500 ease-out"
         style={{ transform: `translateX(-${activeIndex * 100}%)` }}
       >
-        {slides.map((slide, idx) => (
-          <Link
-            key={slide.desktopSrc}
-            href={slide.href}
-            className="w-full shrink-0 block bg-white"
-            aria-label={slide.alt}
-          >
-            {/* Desktop Banner (md and up) */}
-            <img
-              src={slide.desktopSrc}
-              alt={slide.alt}
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              className="hidden md:block w-full h-auto object-contain"
-            />
-            {/* Mobile Portrait Banner (below md — full width, edge-to-edge) */}
-            <img
-              src={slide.mobileSrc}
-              alt={slide.alt}
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              className="block md:hidden w-full h-auto"
-            />
-          </Link>
-        ))}
+        {slides.map((slide, idx) => {
+          const isLocalDesktop = slide.desktopSrc.startsWith('/');
+          const isLocalMobile = slide.mobileSrc.startsWith('/');
+          return (
+            <Link
+              key={slide.desktopSrc}
+              href={slide.href}
+              className="w-full shrink-0 block bg-white"
+              aria-label={slide.alt}
+            >
+              {/* Desktop Banner (md and up) */}
+              {isLocalDesktop ? (
+                <Image
+                  src={decodeURI(slide.desktopSrc)}
+                  alt={slide.alt}
+                  width={1440}
+                  height={520}
+                  sizes="(min-width: 768px) 1440px, 1px"
+                  quality={82}
+                  priority={idx === 0}
+                  className="hidden md:block w-full h-auto object-contain"
+                />
+              ) : (
+                <img
+                  src={slide.desktopSrc}
+                  alt={slide.alt}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  className="hidden md:block w-full h-auto object-contain"
+                />
+              )}
+              {/* Mobile Portrait Banner (below md — full width, edge-to-edge) */}
+              {isLocalMobile ? (
+                <Image
+                  src={decodeURI(slide.mobileSrc)}
+                  alt={slide.alt}
+                  width={800}
+                  height={900}
+                  sizes="(max-width: 767px) 100vw, 1px"
+                  quality={80}
+                  priority={idx === 0}
+                  className="block md:hidden w-full h-auto"
+                />
+              ) : (
+                <img
+                  src={slide.mobileSrc}
+                  alt={slide.alt}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  className="block md:hidden w-full h-auto"
+                />
+              )}
+            </Link>
+          );
+        })}
       </div>
 
       {/* Left / Right Arrow Controls */}
